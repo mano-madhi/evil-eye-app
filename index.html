@@ -3,183 +3,167 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>Drishti — 3D Blessing Experience</title>
+<title>Drishti Studio — Immersive 3D Experience</title>
 <style>
-:root{--bg:#101827;--panel:#1b2a40;--line:#3b4d68;--gold:#f4cf7a;--cream:#fff3d0;--muted:#b9c5d7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#3b4c68,#101827 60%);color:#f8fafc;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--bg:#101827;--panel:#1b2a40;--line:#405573;--gold:#f4d28a;--muted:#b9c5d7;--cream:#fff4d8}
+*{box-sizing:border-box}body{margin:0;color:#f8fafc;background:radial-gradient(ellipse at 50% -15%,#42536f,#101827 58%);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header{max-width:1180px;margin:auto;padding:22px 22px 10px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:12px;align-items:center}.brandmark{width:44px;height:44px;border:1px solid #d2ae62;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:24px;box-shadow:0 0 25px #e8bd6040}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:800}.brand h1{font:30px Georgia,serif;margin:0}.sub{font-size:12px;color:var(--muted)}
-.btn{min-height:44px;padding:10px 15px;border-radius:12px;border:1px solid #52627c;background:#263750;color:white;font-weight:700}.btn.gold{background:linear-gradient(135deg,#ffe3a0,#dca83f);border:0;color:#1c2635}.btn:disabled{opacity:.45}
-main{max-width:1180px;margin:auto;padding:14px 22px 42px;display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:18px}.workspace{min-width:0}.section-title{display:flex;justify-content:space-between;align-items:end;margin:0 2px 12px}.section-title h2{font:22px Georgia,serif;margin:0}.muted{font-size:12px;color:var(--muted)}
-.frame-shell{padding:14px;border-radius:24px;background:linear-gradient(145deg,#263a56,#142238);border:1px solid #52627b;box-shadow:0 25px 70px #02081788}
-.stage{height:min(75vh,790px);min-height:480px;position:relative;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse,#46536a,#18283e);isolation:isolate;touch-action:pan-y}
-#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
-.stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#08111a15,#08111a00 35%,#08111a20)}
-.gold-frame{position:absolute;z-index:4;inset:16px;border:2px solid #f4d58c;border-radius:12px;box-shadow:inset 0 0 0 5px #f4d58c18,0 0 18px #f4c86a55;pointer-events:none}
-.gold-frame:after{content:"";position:absolute;inset:7px;border:1px solid #f4d58c88;border-radius:8px}
-#threeLayer{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none}
-.empty{position:absolute;z-index:5;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#142238cc}.empty h3{font:26px Georgia,serif;margin:8px}.empty p{color:#d1d9e5;font-size:13px}
-.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;align-items:center}.toolbar small{color:var(--muted)}
-.side{display:grid;gap:13px;align-content:start}.card{background:linear-gradient(145deg,#1d2c43,#172338);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 12px 35px #02081750}.card h3{font:18px Georgia,serif;margin:0 0 12px}.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.obj{min-height:77px;border:1px solid #435671;border-radius:13px;background:#263851;color:white;display:grid;place-items:center;padding:7px;font-size:11px}.obj .emoji{font-size:27px;filter:drop-shadow(0 4px 5px #0008)}.obj:hover,.obj:focus-visible{border-color:var(--gold);background:#344660}.obj:active{transform:scale(.96)}
-.control{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;font-size:13px}.control input[type=checkbox]{width:20px;height:20px;accent-color:#e8bf68}.control input[type=range]{width:120px;accent-color:#e8bf68}
-.upload{width:100%;font-size:12px;color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.55}.status{font-size:12px;color:#e6d7b7;min-height:20px;margin-top:9px}.audio-row{display:flex;gap:8px;flex-wrap:wrap}.audio-row .btn{flex:1}.card input[type=file]{max-width:100%}
-@media(max-width:850px){main{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .card:first-child{grid-column:1/-1}}
-@media(max-width:560px){header{padding:16px 13px 8px}.brand h1{font-size:25px}.sub{display:none}main{padding:10px 10px 30px;gap:12px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.frame-shell{padding:8px;border-radius:18px}.stage{height:68vh;min-height:440px}.gold-frame{inset:12px}.section-title h2{font-size:19px}.muted{font-size:10px}}
+header{max-width:1240px;margin:auto;padding:20px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:1px solid #d9b86d;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;box-shadow:0 0 24px #f4d28a35}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:800}.brand h1{font:32px Georgia,serif;margin:0}.sub{font-size:12px;color:var(--muted)}
+.btn{border:1px solid #536783;background:#263a55;color:white;border-radius:12px;padding:10px 14px;min-height:46px;font-weight:650}.btn.gold{background:linear-gradient(135deg,#ffe8b2,#dca83d);border:0;color:#1a2638}.btn:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1240px;margin:auto;padding:10px 22px 42px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.workspace{min-width:0}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 2px 12px}.heading h2{font:22px Georgia,serif;margin:0}.muted{font-size:12px;color:var(--muted)}
+.shell{padding:13px;border-radius:24px;background:linear-gradient(145deg,#2b405e,#15243a);border:1px solid #536984;box-shadow:0 22px 65px #02081788}
+.stage{height:min(76vh,800px);min-height:490px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse,#52617a,#18283d);isolation:isolate;touch-action:none}
+#photo{position:absolute;inset:30px;width:calc(100% - 60px);height:calc(100% - 60px);object-fit:contain;object-position:center;z-index:0;filter:drop-shadow(0 9px 22px #0008)}
+#threeCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none}
+.frame{position:absolute;z-index:4;inset:15px;border:2px solid #f4d58c;border-radius:12px;box-shadow:inset 0 0 0 5px #f4d58c16,0 0 20px #f4c86a55;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:7px;border:1px solid #f4d58c88;border-radius:8px}
+.empty{position:absolute;z-index:5;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:#142238d9}.empty[hidden]{display:none}.empty h3{font:27px Georgia,serif;margin:8px}.empty p{font-size:13px;color:#d3dbea;max-width:330px;margin:0 auto 14px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.toolbar small{color:var(--muted)}.status{min-height:22px;margin-top:8px;font-size:12px;color:#f1dfb7}
+.side{display:grid;gap:13px;align-content:start}.card{padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#20314a,#172338);box-shadow:0 12px 32px #02081750}.card h3{font:18px Georgia,serif;margin:0 0 12px}
+.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.obj{min-height:75px;border:1px solid #435a77;border-radius:13px;background:#293e5a;color:white;display:grid;place-items:center;padding:7px;font-size:11px}.obj .glyph{font-size:27px;filter:drop-shadow(0 5px 5px #0009)}.obj:hover{border-color:var(--gold);background:#354d6b}
+.control{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0;font-size:13px}.control input[type=checkbox]{width:19px;height:19px;accent-color:#e9bf68}.control input[type=range]{width:125px;accent-color:#e9bf68}
+.upload{width:100%;font-size:12px;color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.55}.audioRow{display:flex;gap:8px}.audioRow .btn{flex:1}.statusline{font-size:11px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){main{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .card:first-child{grid-column:1/-1}}
+@media(max-width:560px){header{padding:14px 12px 8px}.brand h1{font-size:26px}.sub{display:none}main{padding:8px 10px 30px;gap:12px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.shell{padding:8px;border-radius:18px}.stage{height:67vh;min-height:450px}.frame{inset:11px}.heading h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
 </head>
 <body>
 <header>
- <div class="brand"><div class="brandmark">ॐ</div><div><div class="eyebrow">IMMERSIVE PHOTO EXPERIENCE</div><h1>Drishti 3D Studio</h1><div class="sub">A living canvas of light, sound and tradition</div></div></div>
+ <div class="brand"><div class="mark">ॐ</div><div><div class="eyebrow">IMMERSIVE PHOTO EXPERIENCE</div><h1>Drishti Studio</h1><div class="sub">A dimensional canvas of light, sound and tradition</div></div></div>
  <button class="btn gold" id="exportBtn">↓ Export PNG</button>
 </header>
 <main>
 <section class="workspace">
- <div class="section-title"><h2>Your blessing canvas</h2><span class="muted">Drag 3D objects · hover for sound</span></div>
- <div class="frame-shell">
+ <div class="heading"><h2>Your blessing canvas</h2><span class="muted">Drag · hover · explore</span></div>
+ <div class="shell">
   <div class="stage" id="stage">
-   <img id="photo" alt="Your uploaded portrait" hidden>
-   <div class="empty" id="empty"><div><div style="font-size:48px">✧</div><h3>Bring your photo into the light</h3><p>Upload a portrait. Then add dimensional charms and move them around the image.</p><button class="btn gold" id="choose">Choose photo</button></div></div>
-   <canvas id="threeLayer" aria-label="Interactive 3D decorative objects over your photo"></canvas>
-   <div class="gold-frame"></div>
+   <img id="photo" alt="Uploaded portrait" hidden>
+   <canvas id="threeCanvas" aria-label="Interactive 3D objects"></canvas>
+   <div class="frame"></div>
+   <div class="empty" id="empty"><div><div style="font-size:48px">✧</div><h3>Bring your photo into the light</h3><p>Upload a portrait to begin. Add dimensional objects, move them around and explore their sounds.</p><button class="btn gold" id="chooseBtn">Choose photo</button></div></div>
   </div>
-  <div class="toolbar"><small>Move an object by dragging it. Hover or tap an object to hear its sound.</small><button class="btn" id="clear">Clear objects</button></div>
-  <div class="status" id="status" role="status" aria-live="polite">Upload a photo to begin.</div>
+  <div class="toolbar"><small>Drag a 3D object to move it. Hover or tap to hear its sound.</small><button class="btn" id="clearBtn">Clear objects</button></div>
+  <div class="status" id="status" role="status" aria-live="polite">Ready. Upload a photo to begin.</div>
  </div>
 </section>
 <aside class="side">
  <section class="card">
   <h3>1 · Upload photo</h3>
-  <input class="upload" type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
-  <p class="note">JPG, PNG or WebP · maximum 20 MB. Your photo stays in your browser. It is fitted inside the golden frame.</p>
+  <input class="upload" id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
+  <p class="note">JPG, PNG or WebP · maximum 20 MB. Your image stays on your device and is fitted inside the gold frame without distortion.</p>
+  <div class="statusline" id="photoInfo">No photo selected.</div>
  </section>
  <section class="card">
   <h3>2 · Add 3D elements</h3>
   <div class="objects">
-   <button class="obj" data-kind="lemon"><span class="emoji">🍋</span>Lemon</button>
-   <button class="obj" data-kind="chilli"><span class="emoji">🌶️</span>Chilli</button>
-   <button class="obj" data-kind="bell"><span class="emoji">🔔</span>Temple bell</button>
-   <button class="obj" data-kind="eye"><span class="emoji">🧿</span>Evil eye</button>
-   <button class="obj" data-kind="leaf"><span class="emoji">🍃</span>Neem leaf</button>
-   <button class="obj" data-kind="flower"><span class="emoji">🌼</span>Flower</button>
-   <button class="obj" data-kind="lotus"><span class="emoji">🪷</span>Lotus</button>
-   <button class="obj" data-kind="diya"><span class="emoji">🪔</span>Diya</button>
-   <button class="obj" data-kind="aura"><span class="emoji">✨</span>Light orb</button>
+   <button class="obj" data-kind="lemon"><span class="glyph">🍋</span>Lemon</button>
+   <button class="obj" data-kind="chilli"><span class="glyph">🌶️</span>Chilli</button>
+   <button class="obj" data-kind="bell"><span class="glyph">🔔</span>Temple bell</button>
+   <button class="obj" data-kind="eye"><span class="glyph">🧿</span>Evil eye</button>
+   <button class="obj" data-kind="leaf"><span class="glyph">🍃</span>Neem leaf</button>
+   <button class="obj" data-kind="flower"><span class="glyph">🌼</span>Flower</button>
+   <button class="obj" data-kind="lotus"><span class="glyph">🪷</span>Lotus</button>
+   <button class="obj" data-kind="diya"><span class="glyph">🪔</span>Diya</button>
+   <button class="obj" data-kind="aura"><span class="glyph">✨</span>Light orb</button>
   </div>
-  <p class="note" style="margin-bottom:0">These are dimensional 3D objects with material, lighting, depth and soft shadows—not flat image stickers.</p>
+  <p class="note">Objects are built from 3D geometry and lit materials, not flat sticker images.</p>
  </section>
  <section class="card">
-  <h3>3 · Sound & ambience</h3>
+  <h3>3 · Face & orbit</h3>
+  <button class="btn" id="setFaceBtn" style="width:100%">◎ Set face centre manually</button>
+  <div class="control"><label for="orbitToggle">Orbit around face centre</label><input id="orbitToggle" type="checkbox"></div>
+  <div class="control"><label for="orbitSpeed">Orbit speed</label><input id="orbitSpeed" type="range" min="1" max="100" value="28"></div>
+  <p class="note">Tap “Set face centre”, then tap the centre of the face in your photo. This anchors the orbit. It does not claim automatic face recognition.</p>
+ </section>
+ <section class="card">
+  <h3>4 · Sound & mantra</h3>
   <div class="control"><label for="soundToggle">Object sound effects</label><input id="soundToggle" type="checkbox" checked></div>
-  <div class="control"><label for="ambienceToggle">Om-inspired ambient drone</label><input id="ambienceToggle" type="checkbox"></div>
   <div class="control"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="45"></div>
-  <p class="note">Tap Start ambience to activate browser audio. The built-in ambience is a generated meditative drone, not a recorded mantra chant.</p>
-  <div class="audio-row"><button class="btn" id="ambienceBtn">▶ Start ambience</button><button class="btn" id="stopAudio">■ Stop</button></div>
-  <div style="margin-top:12px"><label class="note" for="audioFile">Or use your own mantra recording (MP3/WAV):</label><input class="upload" type="file" id="audioFile" accept="audio/*"></div>
-  <audio id="mantraAudio" loop></audio>
+  <div class="audioRow"><button class="btn" id="ambienceBtn">▶ Ambient drone</button><button class="btn" id="stopBtn">■ Stop</button></div>
+  <p class="note">The ambient drone is generated in your browser. For a recorded mantra, choose your own MP3/WAV file below.</p>
+  <label class="note" for="mantraInput">Your mantra audio</label><input class="upload" type="file" id="mantraInput" accept="audio/*">
+  <audio id="mantraAudio" controls loop style="width:100%;margin-top:8px;height:34px"></audio>
  </section>
  <section class="card">
-  <h3>4 · Visual settings</h3>
-  <div class="control"><label for="motionToggle">Gentle object motion</label><input id="motionToggle" type="checkbox" checked></div>
-  <div class="control"><label for="glowToggle">Golden aura glow</label><input id="glowToggle" type="checkbox" checked></div>
-  <div class="control"><label for="scale">Object size</label><input id="scale" type="range" min="65" max="150" value="100"></div>
-  <div class="control"><label for="removeSelected">Remove selected object</label><button class="btn" id="removeSelected">Remove</button></div>
+  <h3>5 · Object controls</h3>
+  <div class="control"><label for="motionToggle">Gentle floating motion</label><input id="motionToggle" type="checkbox" checked></div>
+  <div class="control"><label for="glowToggle">Golden lighting</label><input id="glowToggle" type="checkbox" checked></div>
+  <div class="control"><label for="sizeRange">Selected object size</label><input id="sizeRange" type="range" min="50" max="180" value="100"></div>
+  <div class="control"><label for="rotateRange">Selected object rotation</label><input id="rotateRange" type="range" min="-180" max="180" value="0"></div>
+  <button class="btn" id="removeBtn" style="width:100%">Remove selected object</button>
  </section>
- <section class="card"><p class="note">Cultural note: this is a decorative spiritual-art experience. It does not detect, remove or prevent supernatural harm. Use mantra recordings you have permission to use.</p></section>
+ <section class="card"><p class="note">Cultural note: this is a decorative spiritual-art experience, not a medical or supernatural protection service. Use audio recordings you have permission to use.</p></section>
 </aside>
 </main>
+<script>
+/* Upload and UI handlers are deliberately independent of Three.js loading. */
+(()=>{
+const $=id=>document.getElementById(id),photo=$('photo'),input=$('photoInput');
+let photoURL=null,faceMode=false,facePoint={x:0,y:0};
+window.DrishtiState={photoReady:false,facePoint,objects:[],selected:null,threeReady:false};
+function status(s){$('status').textContent=s}
+function loadPhoto(file){
+ if(!file)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status('Please choose a JPG, PNG or WebP image.');return}
+ if(file.size>20*1024*1024){status('This image is larger than 20 MB. Please choose a smaller photo.');return}
+ const url=URL.createObjectURL(file),probe=new Image();
+ probe.onload=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=url;photo.src=url;photo.hidden=false;$('empty').hidden=true;window.DrishtiState.photoReady=true;$('photoInfo').textContent=`${file.name} · ${probe.naturalWidth} × ${probe.naturalHeight}`;status('Photo loaded. It is fitted inside the golden frame. Add your 3D elements.');window.dispatchEvent(new Event('drishti-photo-ready'))};
+ probe.onerror=()=>{URL.revokeObjectURL(url);status('This photo could not be opened. Try another image.')};probe.src=url;
+}
+input.addEventListener('change',e=>loadPhoto(e.target.files&&e.target.files[0]));
+$('chooseBtn').addEventListener('click',()=>input.click());
+$('setFaceBtn').addEventListener('click',()=>{if(!window.DrishtiState.photoReady){status('Upload a photo first.');return}faceMode=true;status('Now tap the centre of the face in your photo.');});
+$('stage').addEventListener('pointerdown',e=>{if(!faceMode)return;const r=$('stage').getBoundingClientRect();facePoint.x=((e.clientX-r.left)/r.width-.5)*10*(r.width/r.height);facePoint.y=(.5-(e.clientY-r.top)/r.height)*10;window.DrishtiState.facePoint=facePoint;faceMode=false;$('orbitToggle').checked=true;status('Face centre set. Orbit mode is ready.');window.dispatchEvent(new Event('drishti-face-set'))});
+$('clearBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-clear')));
+$('removeBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-remove')));
+$('sizeRange').addEventListener('input',e=>window.dispatchEvent(new CustomEvent('drishti-size',{detail:+e.target.value/100})));
+$('rotateRange').addEventListener('input',e=>window.dispatchEvent(new CustomEvent('drishti-rotate',{detail:+e.target.value*Math.PI/180})));
+$('glowToggle').addEventListener('change',e=>window.dispatchEvent(new CustomEvent('drishti-glow',{detail:e.target.checked})));
+$('exportBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-export')));
+$('ambienceBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-ambience')));
+$('stopBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-stop-audio')));
+$('mantraInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const a=$('mantraAudio');if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);const u=URL.createObjectURL(f);a.dataset.url=u;a.src=u;a.play().then(()=>status('Your mantra recording is playing.')).catch(()=>status('Audio selected. Press play on the audio player to start.'))});
+})();
+</script>
 <script type="module">
-import * as THREE from 'three';
-const $=id=>document.getElementById(id), stage=$('stage'), canvas=$('threeLayer'), photo=$('photo');
-const scene=new THREE.Scene(), camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,100);camera.position.set(0,0,20);
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-scene.add(new THREE.AmbientLight(0xffffff,1.25));
-const key=new THREE.DirectionalLight(0xffe2a5,2.5);key.position.set(-4,7,10);scene.add(key);
-const fill=new THREE.PointLight(0x8ccfff,1.1,30);fill.position.set(5,-3,8);scene.add(fill);
-const objects=[];let selected=null,hovered=null,dragging=null,photoReady=false,audioCtx=null,master=null,drone=null,droneGain=null,customUrl=null;
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-const mats={
-gold:new THREE.MeshStandardMaterial({color:0xe8b94e,metalness:.78,roughness:.23}),
-goldLight:new THREE.MeshStandardMaterial({color:0xffdf8b,metalness:.62,roughness:.2}),
-red:new THREE.MeshPhysicalMaterial({color:0xd92326,roughness:.24,clearcoat:.9}),
-green:new THREE.MeshStandardMaterial({color:0x448d43,roughness:.32}),
-blue:new THREE.MeshPhysicalMaterial({color:0x148fc5,metalness:.25,roughness:.17,clearcoat:1}),
-white:new THREE.MeshPhysicalMaterial({color:0xf9f3df,roughness:.2,clearcoat:.7}),
-dark:new THREE.MeshStandardMaterial({color:0x182a4d,metalness:.4,roughness:.2}),
-pink:new THREE.MeshPhysicalMaterial({color:0xf19bb8,roughness:.28,clearcoat:.8}),
-yellow:new THREE.MeshStandardMaterial({color:0xffd23f,metalness:.35,roughness:.25}),
-flame:new THREE.MeshBasicMaterial({color:0xff9b28})
-};
-function groupAt(x=0,y=0){const g=new THREE.Group();g.position.set(x,y,1);scene.add(g);return g}
-function mesh(g,geo,mat,pos=[0,0,0],scale=[1,1,1]){const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
-function makeLemon(g){
- const body=mesh(g,new THREE.SphereGeometry(.72,48,32),mats.yellow,[0,0,0],[1.35,.83,.78]);body.rotation.z=-.25;
- const tip=mesh(g,new THREE.ConeGeometry(.16,.35,24),mats.gold,[.88,-.02,0],[.7,1,.7]);tip.rotation.z=-Math.PI/2;
- const leaf=mesh(g,new THREE.SphereGeometry(.22,24,16),mats.green,[-.42,.67,.1],[1.1,.28,.35]);leaf.rotation.z=.45;
+(async()=>{
+const $=id=>document.getElementById(id),state=window.DrishtiState,canvas=$('threeCanvas'),stage=$('stage');
+const status=s=>$('status').textContent=s;
+let THREE,renderer,scene,camera,raycaster,mouse,selected=null,dragging=null,hovered=null,faceCenter={x:0,y:0},audioCtx=null,master=null,drone=null,drone2=null,droneGain=null,customOrbitTime=0;
+const items=[];
+try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
+catch(err){status('Photo upload is ready, but the 3D library could not load. Check your internet connection and reload.');console.error(err);return;}
+try{
+scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,100);camera.position.set(0,0,20);
+renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene.add(new THREE.HemisphereLight(0xe8f2ff,0x6b4520,1.35));
+const key=new THREE.DirectionalLight(0xffdfa0,2.8);key.position.set(-4,7,10);scene.add(key);
+const fill=new THREE.PointLight(0x8acfff,1.3,30);fill.position.set(5,-3,8);scene.add(fill);
+const rim=new THREE.PointLight(0xffbd59,1.4,24);rim.position.set(-4,-4,4);scene.add(rim);
+raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();resize();new ResizeObserver(resize).observe(stage);state.threeReady=true;
+}catch(err){status('3D scene could not initialise. Photo upload remains available.');console.error(err);return}
+const mat=(color,metalness=.2,roughness=.28,extra={})=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:.7,clearcoatRoughness:.2,...extra});
+const M={gold:mat(0xd9a83d,.85,.2),gold2:mat(0xffdf8b,.72,.18),green:mat(0x398747,.25,.3),red:mat(0xc91f28,.25,.22),yellow:mat(0xffc928,.3,.24),blue:mat(0x078ac2,.35,.16),white:mat(0xf9f1d9,.15,.2),navy:mat(0x152b51,.5,.2),pink:mat(0xee92b2,.2,.22),flame:new THREE.MeshBasicMaterial({color:0xffa12d})};
+function mesh(g,geo,material,pos=[0,0,0],scale=[1,1,1]){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+function make(kind){
+ const g=new THREE.Group();
+ if(kind==='lemon'){const b=mesh(g,new THREE.SphereGeometry(.67,48,32),M.yellow,[0,0,0],[1.22,.82,.78]);b.rotation.z=-.22;mesh(g,new THREE.ConeGeometry(.12,.28,20),M.gold,[.77,-.02,0],[.7,1,.7]).rotation.z=-Math.PI/2;mesh(g,new THREE.SphereGeometry(.2,24,16),M.green,[-.35,.59,.08],[1.2,.25,.3]).rotation.z=.4}
+ if(kind==='chilli'){const p=[new THREE.Vector2(.025,-.95),new THREE.Vector2(.13,-.7),new THREE.Vector2(.27,-.32),new THREE.Vector2(.3,.08),new THREE.Vector2(.21,.43),new THREE.Vector2(.1,.75),new THREE.Vector2(.015,.9)];mesh(g,new THREE.LatheGeometry(p,48),M.red).rotation.z=-.3;mesh(g,new THREE.CylinderGeometry(.055,.08,.3,16),M.green,[0,.92,0]).rotation.z=.25}
+ if(kind==='bell'){const p=[new THREE.Vector2(.04,-.7),new THREE.Vector2(.22,-.68),new THREE.Vector2(.4,-.4),new THREE.Vector2(.45,.08),new THREE.Vector2(.29,.48),new THREE.Vector2(.14,.58)];mesh(g,new THREE.LatheGeometry(p,56),M.gold);mesh(g,new THREE.TorusGeometry(.43,.065,16,48),M.gold2,[0,-.65,0]);mesh(g,new THREE.SphereGeometry(.105,24,18),M.gold2,[0,-.91,.06]);const loop=mesh(g,new THREE.TorusGeometry(.15,.04,12,32),M.gold2,[0,.64,0]);loop.rotation.x=Math.PI/2}
+ if(kind==='eye'){mesh(g,new THREE.SphereGeometry(.7,48,32),M.white,[0,0,0],[1.14,.78,.38]);mesh(g,new THREE.SphereGeometry(.48,40,28),M.blue,[0,0,.28],[1,.88,.35]);mesh(g,new THREE.SphereGeometry(.29,36,24),M.navy,[0,0,.47]);mesh(g,new THREE.SphereGeometry(.12,24,18),new THREE.MeshBasicMaterial({color:0x050b18}),[0,0,.61]);mesh(g,new THREE.SphereGeometry(.08,16,12),new THREE.MeshBasicMaterial({color:0xffffff}),[-.11,.14,.7])}
+ if(kind==='leaf'){const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.8,-.25,-.55,.7,0,.92);s.bezierCurveTo(.55,.7,.8,-.25,0,-.85);mesh(g,new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.04,bevelThickness:.04}),M.green);mesh(g,new THREE.CylinderGeometry(.012,.018,.95,8),M.gold2,[0,0,.13]).rotation.z=-.1}
+ if(kind==='flower'||kind==='lotus'){const pm=kind==='lotus'?M.pink:M.yellow;for(let i=0;i<9;i++){const p=mesh(g,new THREE.SphereGeometry(.31,28,20),pm,[0,.4,.02],[.45,1,.24]);p.rotation.z=i*Math.PI*2/9}mesh(g,new THREE.SphereGeometry(.22,28,20),M.gold2,[0,0,.2])}
+ if(kind==='diya'){mesh(g,new THREE.SphereGeometry(.64,40,24),M.gold,[0,-.18,0],[1.25,.48,.75]);mesh(g,new THREE.SphereGeometry(.2,28,22),M.flame,[0,.42,.1],[.55,1.7,.5]);const l=new THREE.PointLight(0xff9c39,2,4);l.position.set(0,.55,1);g.add(l)}
+ if(kind==='aura'){mesh(g,new THREE.SphereGeometry(.42,40,32),new THREE.MeshPhysicalMaterial({color:0xffd36a,transparent:true,opacity:.6,roughness:.08,emissive:0x9b6210,emissiveIntensity:.5}),[0,0,0]);const ring=mesh(g,new THREE.TorusGeometry(.78,.035,14,64),M.gold2);ring.rotation.x=.8;const l=new THREE.PointLight(0xffcf70,1.8,4);g.add(l)}
+ return g;
 }
-function makeChilli(g){
- const pts=[new THREE.Vector2(.04,-.95),new THREE.Vector2(.18,-.72),new THREE.Vector2(.28,-.35),new THREE.Vector2(.31,.05),new THREE.Vector2(.23,.42),new THREE.Vector2(.12,.72),new THREE.Vector2(.02,.9)];
- const geo=new THREE.LatheGeometry(pts,48);const m=mesh(g,geo,mats.red);m.rotation.z=-.3;
- const stem=mesh(g,new THREE.CylinderGeometry(.07,.09,.36,16),mats.green,[0,.94,0]);stem.rotation.z=.25;
-}
-function makeBell(g){
- const pts=[new THREE.Vector2(.04,-.8),new THREE.Vector2(.24,-.75),new THREE.Vector2(.42,-.45),new THREE.Vector2(.48,.12),new THREE.Vector2(.32,.55),new THREE.Vector2(.17,.66)];
- mesh(g,new THREE.LatheGeometry(pts,48),mats.gold);
- mesh(g,new THREE.TorusGeometry(.47,.07,12,48),mats.goldLight,[0,-.72,0]);
- mesh(g,new THREE.SphereGeometry(.12,20,16),mats.goldLight,[0,-.95,.05]);
- const loop=mesh(g,new THREE.TorusGeometry(.16,.045,12,32),mats.goldLight,[0,.72,0]);loop.rotation.x=Math.PI/2;
-}
-function makeEye(g){
- mesh(g,new THREE.SphereGeometry(.75,48,32),mats.white,[0,0,0],[1.12,.78,.35]);
- mesh(g,new THREE.SphereGeometry(.51,40,28),mats.blue,[0,0,.28],[1,.88,.35]);
- mesh(g,new THREE.SphereGeometry(.31,36,24),mats.dark,[0,0,.48]);
- mesh(g,new THREE.SphereGeometry(.13,24,16),new THREE.MeshBasicMaterial({color:0x080d18}),[0,0,.62]);
- mesh(g,new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:0xffffff}),[-.12,.15,.72]);
-}
-function makeLeaf(g){
- const shape=new THREE.Shape();shape.moveTo(0,-.9);shape.bezierCurveTo(-.85,-.25,-.55,.75,0,.95);shape.bezierCurveTo(.55,.75,.85,-.25,0,-.9);
- const geo=new THREE.ExtrudeGeometry(shape,{depth:.08,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.035,bevelThickness:.035});
- mesh(g,geo,mats.green);const vein=mesh(g,new THREE.CylinderGeometry(.012,.02,.0,8),mats.goldLight);vein.scale.set(.025,1.5,.025);vein.rotation.z=.12;
-}
-function makeFlower(g,lotus=false){
- const petalMat=lotus?mats.pink:mats.yellow;
- for(let i=0;i<8;i++){const p=mesh(g,new THREE.SphereGeometry(.36,28,20),petalMat,[0,.48,.02],[.48,1,.22]);p.rotation.z=i*Math.PI/4}
- mesh(g,new THREE.SphereGeometry(.27,32,24),mats.goldLight,[0,0,.18]);
-}
-function makeDiya(g){
- const bowl=mesh(g,new THREE.SphereGeometry(.7,40,24),mats.gold,[0,-.2,0],[1.25,.52,.75]);
- const flameShape=new THREE.SphereGeometry(.25,24,20);mesh(g,flameShape,mats.flame,[0,.43,.1],[.55,1.8,.5]);
- const glow=new THREE.PointLight(0xff9a32,1.6,4);glow.position.set(0,.7,1);g.add(glow);
-}
-function makeAura(g){const orb=mesh(g,new THREE.SphereGeometry(.5,40,32),new THREE.MeshPhysicalMaterial({color:0xffd36a,metalness:.2,roughness:.08,transparent:true,opacity:.55,emissive:0x9b6210,emissiveIntensity:.5}),[0,0,0]);const ring=mesh(g,new THREE.TorusGeometry(.85,.035,12,64),mats.goldLight);ring.rotation.x=.8}
-const builders={lemon:makeLemon,chilli:makeChilli,bell:makeBell,eye:makeEye,leaf:makeLeaf,flower:g=>makeFlower(g),lotus:g=>makeFlower(g,true),diya:makeDiya,aura:makeAura};
-const names={lemon:'Lemon',chilli:'Chilli',bell:'Bell',eye:'Evil eye',leaf:'Neem leaf',flower:'Flower',lotus:'Lotus',diya:'Diya',aura:'Light orb'};
-function say(t){$('status').textContent=t}
-function ensureAudio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=Number($('volume').value)/100;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume()}
-function tone(freq,duration=.5,type='sine',gain=.12,delay=0){if(!$('soundToggle').checked)return;ensureAudio();const o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(Math.max(.0002,gain),t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(v);v.connect(master);o.start(t);o.stop(t+duration+.04)}
-function soundFor(kind){if(!$('soundToggle').checked)return;if(kind==='bell'){tone(660,2,'sine',.2);tone(990,2.6,'sine',.11,.03);tone(1320,2.1,'sine',.05,.06)}else if(kind==='lemon'||kind==='chilli'){tone(520,.28,'triangle',.055);tone(780,.35,'sine',.04,.08)}else if(kind==='eye'){tone(880,.6,'sine',.08);tone(1174,.7,'sine',.04,.08)}else if(kind==='leaf'){tone(420,.5,'sine',.035);tone(560,.45,'sine',.025,.12)}else{tone(740,.55,'sine',.07);tone(980,.7,'sine',.035,.1)}}
-function add(kind){if(!photoReady){say('Upload a photo before adding 3D objects.');return}const g=groupAt((Math.random()-.5)*2,(Math.random()-.5)*2);builders[kind](g);g.userData.kind=kind;g.userData.baseY=g.position.y;g.userData.phase=Math.random()*6;g.userData.homeScale=1;objects.push(g);select(g);soundFor(kind);say(names[kind]+' added. Drag it around your photo.')}
-function select(g){selected=g;objects.forEach(o=>{o.traverse(c=>{if(c.isMesh)c.material.emissive?.setHex(o===g?0x34220a:0x000000)})});}
-function resize(){const r=stage.getBoundingClientRect(),w=r.width,h=r.height;renderer.setSize(w,h,false);const aspect=w/h;camera.left=-5*aspect;camera.right=5*aspect;camera.top=5;camera.bottom=-5;camera.updateProjectionMatrix();canvas.style.width=w+'px';canvas.style.height=h+'px'}
-new ResizeObserver(resize).observe(stage);resize();
-function pointerNdc(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera)}
-function hit(e){pointerNdc(e);const hits=raycaster.intersectObjects(objects,true);return hits.length?hits[0].object.parent:null}
-canvas.addEventListener('pointerdown',e=>{const h=hit(e);if(h){let root=h;while(root.parent&&root.parent!==scene)root=root.parent;dragging=root;select(root);canvas.setPointerCapture(e.pointerId);say('Moving '+names[root.userData.kind]+'.');e.preventDefault()}});
-canvas.addEventListener('pointermove',e=>{pointerNdc(e);if(dragging){const p=new THREE.Vector3(pointer.x,pointer.y,0).unproject(camera);dragging.position.x=p.x;dragging.position.y=p.y;return}const h=hit(e);let root=h;if(root)while(root.parent&&root.parent!==scene)root=root.parent;if(root!==hovered){hovered=root;if(root){soundFor(root.userData.kind);say(names[root.userData.kind]+' · sound activated on hover.')}}});
-canvas.addEventListener('pointerup',()=>{if(dragging){say(names[dragging.userData.kind]+' repositioned.');dragging=null}});
-canvas.addEventListener('pointerleave',()=>{hovered=null});
-$('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>20*1024*1024){say('Choose a JPG, PNG or WebP photo under 20 MB.');return}const url=URL.createObjectURL(f);photo.onload=()=>{photoReady=true;photo.hidden=false;$('empty').hidden=true;URL.revokeObjectURL(url);say('Photo loaded and fitted inside the gold frame. Add your 3D elements.');};photo.onerror=()=>say('Could not load that photo.');photo.src=url});
-$('choose').onclick=()=>$('photoInput').click();
-document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.kind)));
-$('clear').onclick=()=>{objects.forEach(o=>scene.remove(o));objects.length=0;selected=null;say('All 3D objects cleared.')};
-$('removeSelected').onclick=()=>{if(!selected)return;const i=objects.indexOf(selected);scene.remove(selected);if(i>=0)objects.splice(i,1);selected=null;say('Selected object removed.')};
-$('scale').oninput=e=>{if(selected){const s=Number(e.target.value)/100;selected.scale.setScalar(s)}};
-$('motionToggle').onchange=()=>say('Object motion setting updated.');
-$('glowToggle').onchange=e=>{key.intensity=e.target.checked?2.5:1.2;fill.intensity=e.target.checked?1.1:.25};
-$('volume').oninput=e=>{if(master)master.gain.value=Number(e.target.value)/100};
-$('ambienceBtn').onclick=()=>{ensureAudio();if(drone){droneGain.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15);drone.stop(audioCtx.currentTime+1);drone=null}drone=audioCtx.createOscillator();const o2=audioCtx.createOscillator();drone.type='sine';o2.type='sine';drone.frequency.value=136.1;o2.frequency.value=272.2;droneGain=audioCtx.createGain();droneGain.gain.value=.0001;drone.connect(droneGain);o2.connect(droneGain);
+const names={lemon:'Lemon',chilli:'Chilli',bell:'Temple bell',eye:'Evil eye',leaf:'Neem leaf',flower:'Flower',lotus:'Lotus',diya:'Diya',aura:'Light orb'};
+function resize(){if(!renderer)return;const r=stage.getBoundingClientRect(),aspect=r.width/r.height;renderer.setSize(r.width,r.height,false);camera.left=-5*aspect;camera.right=5*aspect;camera.top=5;camera.bottom=-5;camera.updateProjectionMatrix()}
+function ensureAudio(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=+$('volume').value/100;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume()}
+function tone(freq,dur=.5,wave='sine',vol=.09,delay=0){if(!$('soundToggle').checked)return;ensureAudio();const o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=wave;o.frequency.value=freq;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(master);o.start(t);o.stop(t+dur+.04)}
+function sound(kind){if(kind==='bell'){tone(660,2,'sine',.2);tone(990,2.5,'sine',.1,.04);tone(1320,2,'sine',.05,.08)}else if(kind==='leaf'){tone(420,.55,'sine',.035);tone(560,.5,'sine',.025,.13)}else if(kind==='eye'){tone(880,.6,'sine',.075);tone(1174,.7,'sine',.04,.08)}else{tone(520,.3,'triangle',.06);tone(780,.38,'sine',.04,.08)}}
+function select(g){selected=g;state.selected=g;items.forEach(o=>o.traverse(c=>{if(c.isMesh&&c.material.emissive)c.material.emissive.setHex(o===g?0x211605:0x000000)}));$('sizeRange').value=Math.round(g.scale.x*100);$('rotateRange').value=Math.round(g.rotation.z*180/Math.PI)}
+function add(kind){if(!state.photoReady){status('Upload a photo before adding 3D objects.');return}const g=make(kind);g.userData={kind,phase:Math.random()*6,baseY:(Math.random()-.5)*1.8,orbitAngle:Math.random
