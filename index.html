@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>Drishti Studio — Immersive 3D Experience</title>
+<title>Drishti Studio — Face-Aware 3D Experience</title>
 <style>
 :root{--bg:#101827;--panel:#1b2a40;--line:#405573;--gold:#f4d28a;--muted:#b9c5d7;--cream:#fff4d8}
 *{box-sizing:border-box}body{margin:0;color:#f8fafc;background:radial-gradient(ellipse at 50% -15%,#42536f,#101827 58%);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -73,10 +73,11 @@ main{max-width:1240px;margin:auto;padding:10px 22px 42px;display:grid;grid-templ
  </section>
  <section class="card">
   <h3>3 · Face & orbit</h3>
-  <button class="btn" id="setFaceBtn" style="width:100%">◎ Set face centre manually</button>
+  <button class="btn gold" id="autoFaceBtn" style="width:100%;margin-bottom:8px">◎ Detect face automatically</button>
+  <button class="btn" id="setFaceBtn" style="width:100%">Set face centre manually</button>
   <div class="control"><label for="orbitToggle">Orbit around face centre</label><input id="orbitToggle" type="checkbox"></div>
   <div class="control"><label for="orbitSpeed">Orbit speed</label><input id="orbitSpeed" type="range" min="1" max="100" value="28"></div>
-  <p class="note">Tap “Set face centre”, then tap the centre of the face in your photo. This anchors the orbit. It does not claim automatic face recognition.</p>
+  <p class="note">Automatic detection runs on the uploaded photo in your browser. If it cannot detect a face, use manual positioning. No photo is uploaded to a server.</p>
  </section>
  <section class="card">
   <h3>4 · Sound & mantra</h3>
@@ -164,6 +165,10 @@ const names={lemon:'Lemon',chilli:'Chilli',bell:'Temple bell',eye:'Evil eye',lea
 function resize(){if(!renderer)return;const r=stage.getBoundingClientRect(),aspect=r.width/r.height;renderer.setSize(r.width,r.height,false);camera.left=-5*aspect;camera.right=5*aspect;camera.top=5;camera.bottom=-5;camera.updateProjectionMatrix()}
 function ensureAudio(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=+$('volume').value/100;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume()}
 function tone(freq,dur=.5,wave='sine',vol=.09,delay=0){if(!$('soundToggle').checked)return;ensureAudio();const o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=wave;o.frequency.value=freq;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(master);o.start(t);o.stop(t+dur+.04)}
-function sound(kind){if(kind==='bell'){tone(660,2,'sine',.2);tone(990,2.5,'sine',.1,.04);tone(1320,2,'sine',.05,.08)}else if(kind==='leaf'){tone(420,.55,'sine',.035);tone(560,.5,'sine',.025,.13)}else if(kind==='eye'){tone(880,.6,'sine',.075);tone(1174,.7,'sine',.04,.08)}else{tone(520,.3,'triangle',.06);tone(780,.38,'sine',.04,.08)}}
-function select(g){selected=g;state.selected=g;items.forEach(o=>o.traverse(c=>{if(c.isMesh&&c.material.emissive)c.material.emissive.setHex(o===g?0x211605:0x000000)}));$('sizeRange').value=Math.round(g.scale.x*100);$('rotateRange').value=Math.round(g.rotation.z*180/Math.PI)}
-function add(kind){if(!state.photoReady){status('Upload a photo before adding 3D objects.');return}const g=make(kind);g.userData={kind,phase:Math.random()*6,baseY:(Math.random()-.5)*1.8,orbitAngle:Math.random
+function sound(kind){if(kind==='bell'){
+ // Bell-like inharmonic partials, synthesized locally (no external audio file).
+ tone(523.25,2.8,'sine',.16);tone(1046.5,2.3,'sine',.095,.012);
+ tone(1568,1.9,'sine',.065,.025);tone(2093,1.55,'sine',.04,.04);
+ tone(2637,1.1,'sine',.022,.055);tone(784,2.4,'triangle',.025,.018)
+ }else if(kind==='leaf'){tone(420,.55,'sine',.035);tone(560,.5,'sine',.025,.13)}else if(kind==='eye'){tone(880,.6,'sine',.075);tone(1174,.7,'sine',.04,.08)}else{tone(520,.3,'triangle',.06);tone(780,.38,'sine',.04,.08)}}
+function select(g){selected=g;state.selected=g;items.forEach(o=>o.traverse(c=>{if(c.isMesh&&c.material.emissive)c.material.emissive.setHex(o===g?0x211605
