@@ -1,173 +1,474 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>Drishti Studio — Immersive Ritual Experience</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Drishti — Evil Eye Removal Ritual</title>
 <style>
-:root{--bg:#101827;--panel:#1b2a40;--line:#405573;--gold:#f4d28a;--muted:#b9c5d7;--cream:#fff4d8}
-*{box-sizing:border-box}body{margin:0;color:#f8fafc;background:radial-gradient(ellipse at 50% -15%,#42536f,#101827 58%);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header{max-width:1240px;margin:auto;padding:20px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:12px}.mark{width:48px;height:48px;border:1px solid #d9b86d;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px;box-shadow:0 0 24px #f4d28a35}
-.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:800}.brand h1{font:32px Georgia,serif;margin:0}.sub{font-size:12px;color:var(--muted)}
-.btn{border:1px solid #536783;background:#263a55;color:white;border-radius:12px;padding:10px 14px;min-height:46px;font-weight:650}.btn.gold{background:linear-gradient(135deg,#ffe8b2,#dca83d);border:0;color:#1a2638}.btn:disabled{opacity:.45;cursor:not-allowed}
-main{max-width:1240px;margin:auto;padding:10px 22px 42px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.workspace{min-width:0}.heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 2px 12px}.heading h2{font:22px Georgia,serif;margin:0}.muted{font-size:12px;color:var(--muted)}
-.shell{padding:13px;border-radius:24px;background:linear-gradient(145deg,#2b405e,#15243a);border:1px solid #536984;box-shadow:0 22px 65px #02081788}
-.stage{height:min(76vh,800px);min-height:490px;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(ellipse,#52617a,#18283d);isolation:isolate;touch-action:none}
-#photo{position:absolute;inset:30px;width:calc(100% - 60px);height:calc(100% - 60px);object-fit:contain;object-position:center;z-index:0;filter:drop-shadow(0 9px 22px #0008)}
-#threeCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none}
-.frame{position:absolute;z-index:4;inset:15px;border:2px solid #f4d58c;border-radius:12px;box-shadow:inset 0 0 0 5px #f4d58c16,0 0 20px #f4c86a55;pointer-events:none}
-.frame:after{content:"";position:absolute;inset:7px;border:1px solid #f4d58c88;border-radius:8px}
-.empty{position:absolute;z-index:5;inset:0;display:grid;place-items:center;text-align:center;padding:22px;background:#142238d9}.empty[hidden]{display:none}.empty h3{font:27px Georgia,serif;margin:8px}.empty p{font-size:13px;color:#d3dbea;max-width:330px;margin:0 auto 14px}
-.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.toolbar small{color:var(--muted)}.status{min-height:22px;margin-top:8px;font-size:12px;color:#f1dfb7}
-.side{display:grid;gap:13px;align-content:start}.card{padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#20314a,#172338);box-shadow:0 12px 32px #02081750}.card h3{font:18px Georgia,serif;margin:0 0 12px}
-.objects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.obj{min-height:75px;border:1px solid #435a77;border-radius:13px;background:#293e5a;color:white;display:grid;place-items:center;padding:7px;font-size:11px}.obj .glyph{font-size:27px;filter:drop-shadow(0 5px 5px #0009)}.obj:hover{border-color:var(--gold);background:#354d6b}
-.control{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0;font-size:13px}.control input[type=checkbox]{width:19px;height:19px;accent-color:#e9bf68}.control input[type=range]{width:125px;accent-color:#e9bf68}
-.upload{width:100%;font-size:12px;color:var(--muted)}.note{font-size:11px;color:var(--muted);line-height:1.55}.audioRow{display:flex;gap:8px}.audioRow .btn{flex:1}.statusline{font-size:11px;color:var(--muted);margin-top:8px}
-@media(max-width:900px){main{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.side .card:first-child{grid-column:1/-1}}
-@media(max-width:560px){header{padding:14px 12px 8px}.brand h1{font-size:26px}.sub{display:none}main{padding:8px 10px 30px;gap:12px}.side{grid-template-columns:1fr}.side .card:first-child{grid-column:auto}.shell{padding:8px;border-radius:18px}.stage{height:67vh;min-height:450px}.frame{inset:11px}.heading h2{font-size:19px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{--gold:#f4d28a;--gold2:#dca83d;--ink:#0c0a1a;--glass:rgba(28,18,46,.72);--line:rgba(244,210,138,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink)}
+body{color:#fdf6e6;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold);font-size:21px;background:radial-gradient(circle,#3b2358,#1a1030);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 12px #f4d28a30}50%{box-shadow:0 0 28px #f4d28a80}}
+.brand h1{margin:0;font:600 22px/1 Georgia,"Times New Roman",serif;letter-spacing:.02em;color:#ffeab8}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.85;margin-top:3px;white-space:nowrap}
+.acts{display:flex;gap:8px}
+.ic{height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:13px;transition:transform .15s,border-color .15s,background .15s}
+.ic:hover{border-color:var(--gold)}.ic:active{transform:scale(.95)}
+.ic.gold{background:linear-gradient(135deg,#ffe8b2,#dca83d);color:#1a1226;border:0}
+.ic .g{font-size:17px}
+.ic.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* stage */
+.stage{position:relative;min-height:0;overflow:hidden;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.empty{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;pointer-events:none}
+.empty[hidden]{display:none}
+.card{pointer-events:auto;max-width:340px;padding:26px 22px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 60px #0009}
+.card .big{font-size:46px;color:var(--gold);line-height:1}
+.card h2{font:600 24px Georgia,serif;margin:10px 0 6px;color:#ffeab8}
+.card p{margin:0 0 16px;color:#d9d0e6;font-size:13px}
+.drop{position:absolute;inset:10px;border:2px dashed var(--gold);border-radius:18px;display:none;place-items:center;font:600 20px Georgia,serif;color:var(--gold);background:#1a103080;pointer-events:none}
+.stage.dragover .drop{display:grid}
+.toast{position:absolute;left:50%;bottom:10px;transform:translate(-50%,8px);max-width:90%;padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:#ffeab8;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;text-align:center;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* dock */
+.dock{padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(20,12,34,0),rgba(20,12,34,.92) 30%);display:grid;gap:7px;justify-items:center}
+.elems{width:100%;max-width:960px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.tile{height:62px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(160deg,#35224f,#1d1230);display:grid;place-items:center;align-content:center;gap:1px;padding:4px 2px;font-size:10px;font-weight:600;color:#f3e7c9;transition:transform .15s,border-color .15s,box-shadow .15s}
+.tile .gl{font-size:26px;line-height:1;filter:drop-shadow(0 4px 4px #0009)}
+.tile:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 20px #f4d28a22}
+.tile:active{transform:scale(.94)}
+.dock.nophoto .tile{opacity:.55}
+.decor{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.lbl{font-size:10px;letter-spacing:.2em;color:var(--gold);opacity:.8;margin-right:2px}
+.chip{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#1d1230;font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px;transition:all .15s}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#ffe8b2,#dca83d);color:#1a1226;border-color:transparent}
+.chip.clear{border-style:dashed}
+
+@media(max-width:700px){
+ .elems{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .tile{height:54px}.tile .gl{font-size:23px}
+ .brand small,.ic .t,.lbl{display:none}
+ .ic{padding:0;width:42px}
+ .brand h1{font-size:20px}
+ .chip{padding:0 10px;height:32px}
+}
+@media(max-height:520px){.top{padding:6px 12px}.brand small{display:none}.mark{width:32px;height:32px;font-size:17px}.ic{height:36px}.tile{height:46px}.tile span:last-child{display:none}.chip{height:28px}}
+@media(prefers-reduced-motion:reduce){.mark{animation:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<header>
- <div class="brand"><div class="mark">ॐ</div><div><div class="eyebrow">IMMERSIVE PHOTO EXPERIENCE</div><h1>Drishti Studio</h1><div class="sub">A dimensional canvas of light, sound and tradition</div></div></div>
- <button class="btn gold" id="exportBtn">↓ Export PNG</button>
-</header>
-<main>
-<section class="workspace">
- <div class="heading"><h2>Your blessing canvas</h2><span class="muted">Drag · hover · explore</span></div>
- <div class="shell">
-  <div class="stage" id="stage">
-   <img id="photo" alt="Uploaded portrait" hidden>
-   <canvas id="threeCanvas" aria-label="Interactive 3D objects"></canvas>
-   <div class="frame"></div>
-   <div class="empty" id="empty"><div><div style="font-size:48px">✧</div><h3>Bring your photo into the light</h3><p>Upload a portrait to begin. Add dimensional objects, move them around and explore their sounds.</p><button class="btn gold" id="chooseBtn">Choose photo</button></div></div>
+<div class="app" id="app">
+ <header class="top">
+  <div class="brand"><div class="mark">ॐ</div><div><h1>Drishti</h1><small>EVIL EYE REMOVAL · दृष्टि</small></div></div>
+  <div class="acts">
+   <button class="ic gold" id="photoBtn" aria-label="Choose photo"><span class="g">📷</span><span class="t">Photo</span></button>
+   <button class="ic" id="muteBtn" aria-label="Mantra sound" aria-pressed="false"><span class="g" id="muteGlyph">🔊</span><span class="t">Mantra</span></button>
+   <button class="ic" id="fsBtn" aria-label="Full screen"><span class="g">⛶</span><span class="t">Full screen</span></button>
+   <button class="ic" id="saveBtn" aria-label="Save picture"><span class="g">⬇</span><span class="t">Save</span></button>
   </div>
-  <div class="toolbar"><small>Drag a 3D object to move it. Hover or tap to hear its sound.</small><button class="btn" id="clearBtn">Clear objects</button></div>
-  <div class="status" id="status" role="status" aria-live="polite">Ready. Upload a photo to begin.</div>
- </div>
-</section>
-<aside class="side">
- <section class="card">
-  <h3>1 · Upload photo</h3>
-  <input class="upload" id="photoInput" type="file" accept="image/jpeg,image/png,image/webp">
-  <p class="note">JPG, PNG or WebP · maximum 20 MB. Your image stays on your device and is fitted inside the gold frame without distortion.</p>
-  <div class="statusline" id="photoInfo">No photo selected.</div>
- </section>
- <section class="card">
-  <h3>2 · Add 3D elements</h3>
-  <div class="objects">
-   <button class="obj" data-kind="lemon"><span class="glyph">🍋</span>Lemon</button>
-   <button class="obj" data-kind="chilli"><span class="glyph">🌶️</span>Chilli</button>
-   <button class="obj" data-kind="bell"><span class="glyph">🔔</span>Temple bell</button>
-   <button class="obj" data-kind="eye"><span class="glyph">🧿</span>Evil eye</button>
-   <button class="obj" data-kind="leaf"><span class="glyph">🍃</span>Neem leaf</button>
-   <button class="obj" data-kind="flower"><span class="glyph">🌼</span>Flower</button>
-   <button class="obj" data-kind="lotus"><span class="glyph">🪷</span>Lotus</button>
-   <button class="obj" data-kind="diya"><span class="glyph">🪔</span>Diya</button>
-   <button class="obj" data-kind="aura"><span class="glyph">✨</span>Light orb</button>
-  </div>
-  <p class="note">Objects are built from 3D geometry and lit materials, not flat sticker images.</p>
- </section>
- <section class="card">
-  <h3>3 · Face & orbit</h3>
-  <button class="btn gold" id="autoFaceBtn" style="width:100%;margin-bottom:8px">◎ Detect face automatically</button>
-  <button class="btn" id="setFaceBtn" style="width:100%">Set face centre manually</button>
-  <div class="control"><label for="orbitToggle">Continuous face orbit</label><input id="orbitToggle" type="checkbox"></div>
-  <p class="note">Each newly added or selected object performs 3 clockwise circles followed by 3 anti-clockwise circles, then settles into place.</p>
-  <div class="control"><label for="orbitSpeed">Orbit speed</label><input id="orbitSpeed" type="range" min="1" max="100" value="28"></div>
-  <p class="note">Automatic detection runs on the uploaded photo in your browser. If it cannot detect a face, use manual positioning. No photo is uploaded to a server.</p>
- </section>
- <section class="card">
-  <h3>4 · Sound & mantra</h3>
-  <div class="control"><label for="soundToggle">Object sound effects</label><input id="soundToggle" type="checkbox" checked></div>
-  <div class="control"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="45"></div>
-  <div class="audioRow"><button class="btn" id="ambienceBtn">▶ Soft ambient</button><button class="btn" id="stopBtn">■ Stop</button></div>
-  <p class="note">A gentle, original mantra-inspired ambient soundscape starts automatically after your first tap (browser audio rules prevent sound before interaction). It is instrumental, not a recorded religious chant.</p>
-  <label class="note" for="mantraInput">Your mantra audio</label><input class="upload" type="file" id="mantraInput" accept="audio/*">
-  <audio id="mantraAudio" controls loop style="width:100%;margin-top:8px;height:34px"></audio>
- </section>
- <section class="card">
-  <h3>5 · Object controls</h3>
-  <div class="control"><label for="motionToggle">Gentle floating motion</label><input id="motionToggle" type="checkbox" checked></div>
-  <div class="control"><label for="glowToggle">Golden lighting</label><input id="glowToggle" type="checkbox" checked></div>
-  <div class="control"><label for="sizeRange">Selected object size</label><input id="sizeRange" type="range" min="50" max="180" value="100"></div>
-  <div class="control"><label for="rotateRange">Selected object rotation</label><input id="rotateRange" type="range" min="-180" max="180" value="0"></div>
-  <button class="btn" id="removeBtn" style="width:100%">Remove selected object</button>
- </section>
- <section class="card"><p class="note">Cultural note: this is a decorative spiritual-art experience, not a medical or supernatural protection service. Use audio recordings you have permission to use.</p></section>
-</aside>
-</main>
-<script>
-/* Upload and UI handlers are deliberately independent of Three.js loading. */
-(()=>{
-const $=id=>document.getElementById(id),photo=$('photo'),input=$('photoInput');
-let photoURL=null,faceMode=false,facePoint={x:0,y:0};
-window.DrishtiState={photoReady:false,facePoint,objects:[],selected:null,threeReady:false};
-function status(s){$('status').textContent=s}
-function loadPhoto(file){
- if(!file)return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){status('Please choose a JPG, PNG or WebP image.');return}
- if(file.size>20*1024*1024){status('This image is larger than 20 MB. Please choose a smaller photo.');return}
- const url=URL.createObjectURL(file),probe=new Image();
- probe.onload=()=>{if(photoURL)URL.revokeObjectURL(photoURL);photoURL=url;photo.src=url;photo.hidden=false;$('empty').hidden=true;window.DrishtiState.photoReady=true;$('photoInfo').textContent=`${file.name} · ${probe.naturalWidth} × ${probe.naturalHeight}`;status('Photo loaded. It is fitted inside the golden frame. Add your 3D elements.');window.dispatchEvent(new Event('drishti-photo-ready'))};
- probe.onerror=()=>{URL.revokeObjectURL(url);status('This photo could not be opened. Try another image.')};probe.src=url;
-}
-input.addEventListener('change',e=>loadPhoto(e.target.files&&e.target.files[0]));
-$('chooseBtn').addEventListener('click',()=>input.click());
-$('setFaceBtn').addEventListener('click',()=>{if(!window.DrishtiState.photoReady){status('Upload a photo first.');return}faceMode=true;status('Now tap the centre of the face in your photo.');});
-$('stage').addEventListener('pointerdown',e=>{if(!faceMode)return;const r=$('stage').getBoundingClientRect();facePoint.x=((e.clientX-r.left)/r.width-.5)*10*(r.width/r.height);facePoint.y=(.5-(e.clientY-r.top)/r.height)*10;window.DrishtiState.facePoint=facePoint;faceMode=false;$('orbitToggle').checked=true;status('Face centre set. Orbit mode is ready.');window.dispatchEvent(new Event('drishti-face-set'))});
-$('clearBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-clear')));
-$('removeBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-remove')));
-$('sizeRange').addEventListener('input',e=>window.dispatchEvent(new CustomEvent('drishti-size',{detail:+e.target.value/100})));
-$('rotateRange').addEventListener('input',e=>window.dispatchEvent(new CustomEvent('drishti-rotate',{detail:+e.target.value*Math.PI/180})));
-$('glowToggle').addEventListener('change',e=>window.dispatchEvent(new CustomEvent('drishti-glow',{detail:e.target.checked})));
-$('exportBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-export')));
-$('ambienceBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-ambience')));
-$('stopBtn').addEventListener('click',()=>window.dispatchEvent(new Event('drishti-stop-audio')));
-$('mantraInput').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const a=$('mantraAudio');if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);const u=URL.createObjectURL(f);a.dataset.url=u;a.src=u;a.play().then(()=>status('Your mantra recording is playing.')).catch(()=>status('Audio selected. Press play on the audio player to start.'))});
-})();
-</script>
-<script type="module">
-(async()=>{
-const $=id=>document.getElementById(id),state=window.DrishtiState,canvas=$('threeCanvas'),stage=$('stage');
-const status=s=>$('status').textContent=s;
-let THREE,renderer,scene,camera,raycaster,mouse,selected=null,dragging=null,hovered=null,faceCenter={x:0,y:0},audioCtx=null,master=null,drone=null,drone2=null,drone3=null,droneGain=null,ambientNodes=[],ambientLfo=null,ambientLfoGain=null;
-const items=[];
-try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
-catch(err){status('Photo upload is ready, but the 3D library could not load. Check your internet connection and reload.');console.error(err);return;}
-try{
-scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-5,5,5,-5,.1,100);camera.position.set(0,0,20);
-renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xe8f2ff,0x6b4520,1.35));
-const key=new THREE.DirectionalLight(0xffdfa0,2.8);key.position.set(-4,7,10);scene.add(key);
-const fill=new THREE.PointLight(0x8acfff,1.3,30);fill.position.set(5,-3,8);scene.add(fill);
-const rim=new THREE.PointLight(0xffbd59,1.4,24);rim.position.set(-4,-4,4);scene.add(rim);
-raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();resize();new ResizeObserver(resize).observe(stage);state.threeReady=true;
-}catch(err){status('3D scene could not initialise. Photo upload remains available.');console.error(err);return}
-const mat=(color,metalness=.2,roughness=.28,extra={})=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:.7,clearcoatRoughness:.2,...extra});
-const M={gold:mat(0xd9a83d,.85,.2),gold2:mat(0xffdf8b,.72,.18),green:mat(0x398747,.25,.3),red:mat(0xc91f28,.25,.22),yellow:mat(0xffc928,.3,.24),blue:mat(0x078ac2,.35,.16),white:mat(0xf9f1d9,.15,.2),navy:mat(0x152b51,.5,.2),pink:mat(0xee92b2,.2,.22),flame:new THREE.MeshBasicMaterial({color:0xffa12d})};
-// Procedural micro-pore rind gives the lemon a more tactile, dimpled surface.
-const rindCanvas=document.createElement('canvas');rindCanvas.width=512;rindCanvas.height=256;
-const rindCtx=rindCanvas.getContext('2d');rindCtx.fillStyle='#f7c51e';rindCtx.fillRect(0,0,512,256);
-for(let i=0;i<5200;i++){const x=Math.random()*512,y=Math.random()*256,r=.35+Math.random()*1.25;rindCtx.fillStyle=Math.random()>.48?'rgba(255,239,112,.34)':'rgba(151,91,0,.16)';rindCtx.beginPath();rindCtx.arc(x,y,r,0,Math.PI*2);rindCtx.fill()}
-const rindTex=new THREE.CanvasTexture(rindCanvas);rindTex.colorSpace=THREE.SRGBColorSpace;
-const lemonMat=new THREE.MeshPhysicalMaterial({color:0xffd02b,map:rindTex,roughness:.38,metalness:.02,clearcoat:.35,clearcoatRoughness:.3});
+ </header>
 
-function mesh(g,geo,material,pos=[0,0,0],scale=[1,1,1]){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+ <section class="stage" id="stage">
+  <canvas id="c" aria-label="Drishti canvas: your photo with 3D elements circling it"></canvas>
+  <div class="empty" id="empty"><div class="card"><div class="big">✧</div><h2>Bring your photo into the light</h2><p>Add a photo, then tap any element below. It will circle your photo 3 times clockwise and 3 times anticlockwise.</p><button class="ic gold" id="chooseBtn" style="margin:auto">📷 Choose photo</button><p id="err" style="margin:12px 0 0;color:#ffb4a8"></p></div></div>
+  <div class="drop">Drop your photo here</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+ </section>
+
+ <footer class="dock nophoto" id="dock">
+  <div class="elems">
+   <button class="tile" data-kind="nimbu"><span class="gl">🍋</span><span>Lemon‑chilli</span></button>
+   <button class="tile" data-kind="coconut"><span class="gl">🥥</span><span>Coconut</span></button>
+   <button class="tile" data-kind="bell"><span class="gl">🔔</span><span>Bell</span></button>
+   <button class="tile" data-kind="lemon"><span class="gl">🍋</span><span>Lemon</span></button>
+   <button class="tile" data-kind="chilli"><span class="gl">🌶️</span><span>Chilli</span></button>
+   <button class="tile" data-kind="leaf"><span class="gl">🍃</span><span>Neem leaf</span></button>
+   <button class="tile" data-kind="flower"><span class="gl">🌼</span><span>Marigold</span></button>
+   <button class="tile" data-kind="lotus"><span class="gl">🪷</span><span>Lotus</span></button>
+   <button class="tile" data-kind="diya"><span class="gl">🪔</span><span>Diya</span></button>
+   <button class="tile" data-kind="aura"><span class="gl">✨</span><span>Light orb</span></button>
+  </div>
+  <div class="decor">
+   <span class="lbl">DECORATE</span>
+   <button class="chip" data-decor="toran" aria-pressed="true">🌿 Leaf toran</button>
+   <button class="chip" data-decor="mala" aria-pressed="false">🌼 Flower mala</button>
+   <button class="chip" data-decor="diyas" aria-pressed="false">🪔 Diya row</button>
+   <button class="chip" data-decor="bells" aria-pressed="false">🔔 Bells</button>
+   <button class="chip" data-decor="glow" aria-pressed="true">✨ Glow</button>
+   <button class="chip clear" id="clearBtn">✕ Clear</button>
+  </div>
+ </footer>
+</div>
+<input type="file" id="photoInput" accept="image/*" hidden>
+
+<script type="module">
+const $=id=>document.getElementById(id),stage=$('stage'),canvas=$('c');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,TAU=Math.PI*2;
+let toastT=0;
+function toast(m,ms=2600){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms)}
+
+/* ------------------------------------------------------------------ */
+/* Audio: works without THREE, starts on the first tap                  */
+/* ------------------------------------------------------------------ */
+let audioCtx=null,master=null,reverb=null,muted=false,mantraOn=false,droneNodes=[],chanting=false,chantTimer=0,fileMode=false;
+const mantraFile=new Audio();mantraFile.loop=true;mantraFile.preload='auto';mantraFile.volume=.8;mantraFile.src='mantra.mp3'; // optional: drop a mantra.mp3 next to this file
+function ensureAudio(){
+ if(!audioCtx){
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=muted?0:.8;master.connect(audioCtx.destination);
+  const len=audioCtx.sampleRate*2.6,buf=audioCtx.createBuffer(2,len,audioCtx.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  const conv=audioCtx.createConvolver();conv.buffer=buf;reverb=audioCtx.createGain();reverb.gain.value=.38;reverb.connect(conv);conv.connect(master);
+ }
+ if(audioCtx.state==='suspended')audioCtx.resume();
+}
+function tone(f,dur=.5,type='sine',vol=.09,delay=0){if(muted)return;try{ensureAudio();const o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(master);v.connect(reverb);o.start(t);o.stop(t+dur+.05)}catch(e){}}
+function sound(kind){
+ if(kind==='bell'){tone(523.25,2.8,'sine',.16);tone(1046.5,2.3,'sine',.095,.012);tone(1568,1.9,'sine',.065,.025);tone(2093,1.55,'sine',.04,.04);tone(2637,1.1,'sine',.022,.055);tone(784,2.4,'triangle',.025,.018)}
+ else if(kind==='coconut'){tone(190,.16,'triangle',.14);tone(260,.12,'sine',.06,.015);tone(120,.22,'sine',.08)}
+ else if(kind==='leaf'){tone(420,.55,'sine',.035);tone(560,.5,'sine',.025,.13)}
+ else if(kind==='diya'){tone(392,.9,'sine',.05);tone(588,1.1,'sine',.03,.1)}
+ else{tone(520,.3,'triangle',.06);tone(780,.38,'sine',.04,.08)}
+}
+function chime(){tone(880,1.6,'sine',.07);tone(1320,1.6,'sine',.05,.08);tone(1760,1.4,'sine',.03,.16)}
+function startDrone(){
+ if(droneNodes.length)return;ensureAudio();
+ [108,162,216,324].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();o.type=i===2?'triangle':'sine';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=650;g.gain.value=[.05,.02,.024,.01][i];o.connect(lp);lp.connect(g);g.connect(master);g.connect(reverb);o.start();droneNodes.push(o,g,lp)});
+}
+function stopDrone(){droneNodes.forEach(n=>{try{n.stop&&n.stop()}catch{}try{n.disconnect()}catch{}});droneNodes=[]}
+function chantOnce(){
+ if(!chanting||muted||!('speechSynthesis' in window))return;
+ try{
+  const u=new SpeechSynthesisUtterance('Om Dum Durgaye Namaha');u.rate=.55;u.pitch=.5;u.volume=.9;
+  const v=(speechSynthesis.getVoices()||[]).find(v=>/^hi|en-IN/i.test(v.lang));if(v)u.voice=v;
+  u.onend=()=>{chantTimer=setTimeout(chantOnce,1100)};u.onerror=()=>{chantTimer=setTimeout(chantOnce,3500)};
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function startSynth(){startDrone();chanting=true;clearTimeout(chantTimer);chantOnce()}
+function startMantra(){
+ if(mantraOn||muted)return;mantraOn=true;
+ mantraFile.play().then(()=>{fileMode=true}).catch(()=>{fileMode=false;startSynth()});
+}
+function stopMantra(){
+ mantraOn=false;chanting=false;clearTimeout(chantTimer);
+ try{speechSynthesis.cancel()}catch{}
+ try{mantraFile.pause()}catch{}
+ stopDrone();
+}
+function setMuted(m){
+ muted=m;$('muteGlyph').textContent=m?'🔇':'🔊';$('muteBtn').setAttribute('aria-pressed',String(m));
+ if(master)master.gain.value=m?0:.8;
+ if(m)stopMantra();else startMantra();
+ toast(m?'Mantra paused':'Mantra playing');
+}
+const firstTap=()=>{startMantra()};
+window.addEventListener('pointerdown',firstTap,{once:true});window.addEventListener('keydown',firstTap,{once:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{speechSynthesis.cancel()}catch{}try{mantraFile.pause()}catch{}}else if(mantraOn&&!muted){if(fileMode)mantraFile.play().catch(()=>{});else chantOnce()}});
+$('muteBtn').addEventListener('click',()=>setMuted(!muted));
+
+/* ------------------------------------------------------------------ */
+/* Simple UI that must work even if 3D fails                            */
+/* ------------------------------------------------------------------ */
+const input=$('photoInput');
+$('photoBtn').addEventListener('click',()=>input.click());
+$('chooseBtn').addEventListener('click',()=>input.click());
+if(!document.fullscreenEnabled&&!document.webkitFullscreenEnabled)$('fsBtn').style.display='none';
+$('fsBtn').addEventListener('click',()=>{
+ const d=document,el=d.documentElement;
+ if(!d.fullscreenElement&&!d.webkitFullscreenElement)(el.requestFullscreen||el.webkitRequestFullscreen).call(el).catch?.(()=>{});
+ else (d.exitFullscreen||d.webkitExitFullscreen).call(d);
+});
+['dragenter','dragover'].forEach(e=>stage.addEventListener(e,ev=>{ev.preventDefault();stage.classList.add('dragover')}));
+['dragleave','drop'].forEach(e=>stage.addEventListener(e,ev=>{ev.preventDefault();stage.classList.remove('dragover')}));
+stage.addEventListener('drop',ev=>{const f=ev.dataTransfer&&ev.dataTransfer.files&&ev.dataTransfer.files[0];if(f)window.dispatchEvent(new CustomEvent('drishti-file',{detail:f}))});
+input.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)window.dispatchEvent(new CustomEvent('drishti-file',{detail:f}));input.value=''});
+
+/* ------------------------------------------------------------------ */
+/* 3D                                                                   */
+/* ------------------------------------------------------------------ */
+let THREE;
+try{THREE=await import('three')}catch(err){console.error(err);$('err').textContent='The 3D library could not load. Check your internet connection and reload.';throw err}
+let env=null;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-100,100,100,-100,1,3000);camera.position.z=1000;
+try{const {RoomEnvironment}=await import('three/examples/jsm/environments/RoomEnvironment.js');const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;env=true}catch(e){console.warn('env map unavailable',e)}
+
+function radialTex(stops,size=128){const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d'),g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);stops.forEach(s=>g.addColorStop(s[0],s[1]));x.fillStyle=g;x.fillRect(0,0,size,size);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const dotTex=radialTex([[0,'rgba(255,255,255,1)'],[.3,'rgba(255,255,255,.75)'],[1,'rgba(255,255,255,0)']],64);
+const glowTex=radialTex([[0,'rgba(255,255,255,1)'],[.4,'rgba(255,255,255,.35)'],[1,'rgba(255,255,255,0)']],128);
+function mandalaTex(){
+ const S=768,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');x.translate(S/2,S/2);x.strokeStyle='rgba(255,220,140,.9)';
+ for(let ring=0;ring<4;ring++){const n=12+ring*6,r=150+ring*50,pl=62-ring*9;x.lineWidth=2.4-ring*.3;for(let i=0;i<n;i++){x.save();x.rotate(i*TAU/n);x.beginPath();x.ellipse(0,-r,pl*.3,pl,0,0,TAU);x.stroke();x.restore()}}
+ [340,352,362].forEach((r,i)=>{x.beginPath();x.arc(0,0,r,0,TAU);x.lineWidth=i===1?1:2.4;x.stroke()});
+ for(let i=0;i<72;i++){x.save();x.rotate(i*TAU/72);x.beginPath();x.arc(0,-372,2.6,0,TAU);x.fillStyle='rgba(255,230,160,.95)';x.fill();x.restore()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+{const c=document.createElement('canvas');c.width=64;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#2b1842');g.addColorStop(.55,'#190f2e');g.addColorStop(1,'#0b0919');x.fillStyle=g;x.fillRect(0,0,64,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.background=t}
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xfff1dc,0x4a3a2a,env?.9:1.5));
+const key=new THREE.DirectionalLight(0xffe0ae,env?2.2:3);key.position.set(-300,500,800);scene.add(key);
+const fillL=new THREE.DirectionalLight(0x9fc8ff,.7);fillL.position.set(500,-200,600);scene.add(fillL);
+
+/* materials */
+const mat=(color,metalness=.2,roughness=.28,extra={})=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:.6,clearcoatRoughness:.2,envMapIntensity:.9,...extra});
+const M={gold:mat(0xd9a83d,.9,.26),gold2:mat(0xffdf8b,.8,.22),green:mat(0x398747,.15,.35),green2:mat(0x2e7a3c,.15,.4),leafL:mat(0x57a84f,.1,.4),red:mat(0xc91f28,.2,.25),yellow:mat(0xffc928,.2,.3),orange:mat(0xff9a1f,.2,.35),pink:mat(0xee92b2,.15,.3),pink2:mat(0xf7bfd2,.15,.3),thread:new THREE.MeshStandardMaterial({color:0xb3262e,roughness:.6}),flame:new THREE.MeshBasicMaterial({color:0xffa12d})};
+const rindC=document.createElement('canvas');rindC.width=512;rindC.height=256;{const x=rindC.getContext('2d');x.fillStyle='#f7c51e';x.fillRect(0,0,512,256);for(let i=0;i<5200;i++){const px=Math.random()*512,py=Math.random()*256,r=.35+Math.random()*1.25;x.fillStyle=Math.random()>.48?'rgba(255,239,112,.34)':'rgba(151,91,0,.16)';x.beginPath();x.arc(px,py,r,0,TAU);x.fill()}}
+const rindTex=new THREE.CanvasTexture(rindC);rindTex.colorSpace=THREE.SRGBColorSpace;
+const lemonMat=new THREE.MeshPhysicalMaterial({color:0xffd02b,map:rindTex,roughness:.4,metalness:.02,clearcoat:.35,clearcoatRoughness:.3});
+const huskC=document.createElement('canvas');huskC.width=huskC.height=256;{const x=huskC.getContext('2d');x.fillStyle='#6b4423';x.fillRect(0,0,256,256);for(let i=0;i<1400;i++){const px=Math.random()*256,py=Math.random()*256,l=6+Math.random()*16;x.strokeStyle=Math.random()>.5?'rgba(150,100,55,.5)':'rgba(40,22,8,.45)';x.lineWidth=.6+Math.random();x.beginPath();x.moveTo(px,py);x.lineTo(px+(Math.random()-.5)*6,py+l);x.stroke()}}
+const huskTex=new THREE.CanvasTexture(huskC);huskTex.colorSpace=THREE.SRGBColorSpace;
+const huskMat=new THREE.MeshPhysicalMaterial({map:huskTex,roughness:.85,metalness:0,clearcoat:.05});
+
+/* shared geometry */
+const leafShape=(()=>{const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.8,-.25,-.55,.7,0,.92);s.bezierCurveTo(.55,.7,.8,-.25,0,-.85);return s})();
+const leafGeo=new THREE.ExtrudeGeometry(leafShape,{depth:.08,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.04,bevelThickness:.04});
+const sphereGeo=new THREE.SphereGeometry(1,20,14);
+const glowSprite=(color,scale,opacity)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false}));s.scale.set(scale,scale,1);return s};
+function mesh(g,geo,material,pos=[0,0,0],scale=[1,1,1]){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);g.add(m);return m}
+
+/* ---------------- 3D elements ---------------- */
+function makeLemon(){const g=new THREE.Group();const b=mesh(g,new THREE.SphereGeometry(.67,48,36),lemonMat,[0,0,0],[1.22,.82,.78]);b.rotation.z=-.22;mesh(g,new THREE.ConeGeometry(.12,.28,20),M.gold,[.77,-.02,0],[.7,1,.7]).rotation.z=-Math.PI/2;mesh(g,new THREE.SphereGeometry(.2,24,16),M.green,[-.35,.59,.08],[1.2,.25,.3]).rotation.z=.4;return g}
+function makeChilli(){const g=new THREE.Group();const c=new THREE.CatmullRomCurve3([[-.22,-.92,0],[.02,-.62,.02],[.29,-.2,.04],[.24,.25,.03],[.08,.68,0],[-.02,.9,0]].map(a=>new THREE.Vector3(...a)));mesh(g,new THREE.TubeGeometry(c,56,.19,20,false),new THREE.MeshPhysicalMaterial({color:0xc91622,roughness:.23,clearcoat:.85,clearcoatRoughness:.12}));mesh(g,new THREE.CylinderGeometry(.055,.08,.3,16),M.green,[-.02,.96,0]).rotation.z=.25;return g}
 function make(kind){
  const g=new THREE.Group();
- if(kind==='lemon'){const b=mesh(g,new THREE.SphereGeometry(.67,64,48),lemonMat,[0,0,0],[1.22,.82,.78]);b.rotation.z=-.22;mesh(g,new THREE.ConeGeometry(.12,.28,20),M.gold,[.77,-.02,0],[.7,1,.7]).rotation.z=-Math.PI/2;mesh(g,new THREE.SphereGeometry(.2,24,16),M.green,[-.35,.59,.08],[1.2,.25,.3]).rotation.z=.4}
- if(kind==='chilli'){const chilliCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.22,-.92,0),new THREE.Vector3(.02,-.62,.02),new THREE.Vector3(.29,-.2,.04),new THREE.Vector3(.24,.25,.03),new THREE.Vector3(.08,.68,0),new THREE.Vector3(-.02,.9,0)]);mesh(g,new THREE.TubeGeometry(chilliCurve,64,.19,24,false),new THREE.MeshPhysicalMaterial({color:0xc91622,roughness:.23,clearcoat:.85,clearcoatRoughness:.12}));mesh(g,new THREE.CylinderGeometry(.055,.08,.3,20),M.green,[-.02,.96,0]).rotation.z=.25}
- if(kind==='bell'){const p=[new THREE.Vector2(.04,-.7),new THREE.Vector2(.22,-.68),new THREE.Vector2(.4,-.4),new THREE.Vector2(.45,.08),new THREE.Vector2(.29,.48),new THREE.Vector2(.14,.58)];mesh(g,new THREE.LatheGeometry(p,56),M.gold);mesh(g,new THREE.TorusGeometry(.43,.065,16,48),M.gold2,[0,-.65,0]);mesh(g,new THREE.TorusGeometry(.33,.018,10,48),M.gold2,[0,-.25,.015]);mesh(g,new THREE.TorusGeometry(.39,.014,10,48),M.gold2,[0,-.48,.015]);mesh(g,new THREE.SphereGeometry(.105,24,18),M.gold2,[0,-.91,.06]);mesh(g,new THREE.CylinderGeometry(.025,.045,.28,16),M.gold2,[0,-.78,.02]);const loop=mesh(g,new THREE.TorusGeometry(.15,.04,12,32),M.gold2,[0,.64,0]);loop.rotation.x=Math.PI/2}
- if(kind==='eye'){mesh(g,new THREE.SphereGeometry(.7,48,32),M.white,[0,0,0],[1.14,.78,.38]);mesh(g,new THREE.SphereGeometry(.48,40,28),M.blue,[0,0,.28],[1,.88,.35]);mesh(g,new THREE.SphereGeometry(.29,36,24),M.navy,[0,0,.47]);mesh(g,new THREE.SphereGeometry(.12,24,18),new THREE.MeshBasicMaterial({color:0x050b18}),[0,0,.61]);mesh(g,new THREE.SphereGeometry(.08,16,12),new THREE.MeshBasicMaterial({color:0xffffff}),[-.11,.14,.7])}
- if(kind==='leaf'){const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.8,-.25,-.55,.7,0,.92);s.bezierCurveTo(.55,.7,.8,-.25,0,-.85);mesh(g,new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.04,bevelThickness:.04}),M.green);mesh(g,new THREE.CylinderGeometry(.012,.018,.95,8),M.gold2,[0,0,.13]).rotation.z=-.1;for(let i=0;i<5;i++){const y=-.48+i*.22;const vein=mesh(g,new THREE.CylinderGeometry(.006,.009,.34,6),M.gold2,[0,y,.16]);vein.rotation.z=i%2?-.55:.55}}
- if(kind==='flower'||kind==='lotus'){const pm=kind==='lotus'?M.pink:M.yellow;for(let i=0;i<9;i++){const p=mesh(g,new THREE.SphereGeometry(.31,28,20),pm,[0,.4,.02],[.45,1,.24]);p.rotation.z=i*Math.PI*2/9}mesh(g,new THREE.SphereGeometry(.22,28,20),M.gold2,[0,0,.2])}
- if(kind==='diya'){mesh(g,new THREE.SphereGeometry(.64,40,24),M.gold,[0,-.18,0],[1.25,.48,.75]);mesh(g,new THREE.SphereGeometry(.2,28,22),M.flame,[0,.42,.1],[.55,1.7,.5]);const l=new THREE.PointLight(0xff9c39,2,4);l.position.set(0,.55,1);g.add(l)}
- if(kind==='aura'){mesh(g,new THREE.SphereGeometry(.42,40,32),new THREE.MeshPhysicalMaterial({color:0xffd36a,transparent:true,opacity:.6,roughness:.08,emissive:0x9b6210,emissiveIntensity:.5}),[0,0,0]);const ring=mesh(g,new THREE.TorusGeometry(.78,.035,14,64),M.gold2);ring.rotation.x=.8;const l=new THREE.PointLight(0xffcf70,1.8,4);g.add(l)}
+ if(kind==='lemon')g.add(makeLemon());
+ if(kind==='chilli')g.add(makeChilli());
+ if(kind==='nimbu'){
+  mesh(g,new THREE.CylinderGeometry(.014,.014,2,6),M.thread,[0,.15,-.02]);
+  mesh(g,new THREE.TorusGeometry(.12,.03,10,24),M.gold2,[0,1.0,0]);
+  const l=makeLemon();l.scale.setScalar(.62);l.position.set(0,.5,0);g.add(l);
+  [[-.34,-.4,.2],[.34,-.4,-.2]].forEach(([x,y,r])=>{const c=makeChilli();c.scale.setScalar(.52);c.position.set(x,y,0);c.rotation.z=r;g.add(c)});
+ }
+ if(kind==='bell'){const p=[[.04,-.7],[.22,-.68],[.4,-.4],[.45,.08],[.29,.48],[.14,.58]].map(a=>new THREE.Vector2(...a));mesh(g,new THREE.LatheGeometry(p,48),M.gold);mesh(g,new THREE.TorusGeometry(.43,.065,14,40),M.gold2,[0,-.65,0]);mesh(g,new THREE.TorusGeometry(.33,.018,8,40),M.gold2,[0,-.25,.015]);mesh(g,new THREE.TorusGeometry(.39,.014,8,40),M.gold2,[0,-.48,.015]);mesh(g,new THREE.SphereGeometry(.105,20,14),M.gold2,[0,-.91,.06]);mesh(g,new THREE.CylinderGeometry(.025,.045,.28,12),M.gold2,[0,-.78,.02]);mesh(g,new THREE.TorusGeometry(.15,.04,10,28),M.gold2,[0,.64,0]).rotation.x=Math.PI/2}
+ if(kind==='coconut'){mesh(g,new THREE.SphereGeometry(.62,40,30),huskMat,[0,0,0],[1,1.05,1]);const em=new THREE.MeshStandardMaterial({color:0x1d0f05,roughness:.6});[[-.17,.38],[.17,.38],[0,.22]].forEach(([x,y])=>mesh(g,new THREE.SphereGeometry(.075,14,10),em,[x,y,.56],[1,1,.45]));mesh(g,new THREE.ConeGeometry(.16,.3,12),huskMat,[0,.68,0]).rotation.z=.1}
+ if(kind==='leaf'){mesh(g,leafGeo,M.green);mesh(g,new THREE.CylinderGeometry(.012,.018,.95,8),M.gold2,[0,0,.14]).rotation.z=-.1;for(let i=0;i<5;i++){const v=mesh(g,new THREE.CylinderGeometry(.006,.009,.34,6),M.gold2,[0,-.48+i*.22,.15]);v.rotation.z=i%2?-.55:.55}}
+ if(kind==='flower'){for(let i=0;i<10;i++){const p=mesh(g,sphereGeo,i%2?M.yellow:M.orange,[0,.4,.02],[.15,.33,.09]);p.position.set(0,0,.02);p.geometry=sphereGeo;const a=i*TAU/10;p.position.set(-Math.sin(a)*.34,Math.cos(a)*.34,.02+(i%2)*.04);p.rotation.z=a}mesh(g,new THREE.SphereGeometry(.2,24,18),M.gold2,[0,0,.12])}
+ if(kind==='lotus'){for(let i=0;i<9;i++){const a=i*TAU/9,p=mesh(g,sphereGeo,M.pink,[0,0,.02],[.14,.4,.07]);p.position.set(-Math.sin(a)*.4,Math.cos(a)*.4,.02);p.rotation.z=a}for(let i=0;i<7;i++){const a=i*TAU/7+.2,p=mesh(g,sphereGeo,M.pink2,[0,0,.06],[.12,.3,.07]);p.position.set(-Math.sin(a)*.24,Math.cos(a)*.24,.1);p.rotation.z=a}mesh(g,new THREE.SphereGeometry(.14,20,14),M.gold2,[0,0,.16])}
+ if(kind==='diya'){mesh(g,new THREE.SphereGeometry(.64,36,20),M.gold,[0,-.18,0],[1.25,.48,.75]);mesh(g,new THREE.TorusGeometry(.62,.05,10,36),M.gold2,[0,-.04,0],[1.25,.75,.9]).rotation.x=Math.PI/2;const f=mesh(g,new THREE.SphereGeometry(.2,24,18),M.flame,[0,.42,.1],[.55,1.7,.5]);f.name='flame';const gl=glowSprite(0xffa040,2.4,.7);gl.position.set(0,.5,.3);gl.name='glow';g.add(gl)}
+ if(kind==='aura'){mesh(g,new THREE.SphereGeometry(.42,32,24),new THREE.MeshPhysicalMaterial({color:0xffd36a,transparent:true,opacity:.65,roughness:.08,emissive:0x9b6210,emissiveIntensity:.6}));const r=mesh(g,new THREE.TorusGeometry(.78,.035,12,56),M.gold2);r.rotation.x=.8;const gl=glowSprite(0xffcf70,3,.7);gl.name='glow';g.add(gl)}
+ g.userData.fl=g.getObjectByName('flame');g.userData.gl=g.getObjectByName('glow');
  return g;
 }
-const names={lemon:'Lemon',chilli:'Chilli',bell:'Temple bell',eye:'Evil eye',leaf:'Neem leaf',flower:'Flower',lotus:'Lotus',diya:'Diya',aura:'Light orb'};
-function resize(){if(!renderer)return;const r=stage.getBoundingClientRect
+const names={nimbu:'Lemon‑chilli',lemon:'Lemon',chilli:'Chilli',bell:'Temple bell',coconut:'Coconut',leaf:'Neem leaf',flower:'Marigold',lotus:'Lotus',diya:'Diya',aura:'Light orb'};
+function flicker(g,t,ph){const u=g.userData;if(u.fl){const n=Math.sin(t*17+ph)*.5+Math.sin(t*29)*.35+Math.sin(t*7.3)*.3;u.fl.scale.y=1.7+.22*n;u.fl.scale.x=.55-.04*n;u.fl.position.x=.015*n;if(u.gl){const s=2.4+.35*n;u.gl.scale.set(s,s,1)}}else if(u.gl&&u.kind==='aura'){const s=3+.4*Math.sin(t*2.2+ph);u.gl.scale.set(s,s,1)}}
+
+/* ---------------- particles ---------------- */
+function makeParticles(N,size,smooth){
+ const pos=new Float32Array(N*3),col=new Float32Array(N*3),vx=new Float32Array(N),vy=new Float32Array(N),life=new Float32Array(N),max=new Float32Array(N).fill(1);
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(geo,new THREE.PointsMaterial({map:dotTex,size,sizeAttenuation:false,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pts.frustumCulled=false;pts.renderOrder=10;let head=0;
+ return{pts,
+  emit(x,y,a,b,l){const i=head;head=(head+1)%N;pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=90;vx[i]=a;vy[i]=b;life[i]=l;max[i]=l},
+  update(dt){for(let i=0;i<N;i++){if(life[i]>0){life[i]-=dt;pos[i*3]+=vx[i]*dt;pos[i*3+1]+=vy[i]*dt;vx[i]*=.97;vy[i]*=.97;const p=Math.max(0,life[i]/max[i]),f=smooth?Math.sin(Math.PI*(1-p)):p;col[i*3]=f;col[i*3+1]=.84*f;col[i*3+2]=.46*f}else{col[i*3]=col[i*3+1]=col[i*3+2]=0}}geo.attributes.position.needsUpdate=true;geo.attributes.color.needsUpdate=true}}
+}
+const fx=makeParticles(600,13,false),amb=makeParticles(110,11,true);scene.add(fx.pts,amb.pts);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y,n=34){if(reduced)return;for(let i=0;i<n;i++){const a=Math.random()*TAU,s=40+Math.random()*150;fx.emit(x,y,Math.cos(a)*s,Math.sin(a)*s,.8+Math.random()*.7)}}
+
+/* ---------------- stage objects ---------------- */
+let photoReady=false,aspect=.78,L={};
+const photoMat=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+const photoMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),photoMat);photoMesh.position.z=0;photoMesh.visible=false;scene.add(photoMesh);
+const frameMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshPhysicalMaterial({color:0xe4b653,metalness:.9,roughness:.3,envMapIntensity:1}));frameMesh.position.z=-3;frameMesh.visible=false;scene.add(frameMesh);
+const shadowMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:radialTex([[0,'rgba(0,0,0,.65)'],[.6,'rgba(0,0,0,.3)'],[1,'rgba(0,0,0,0)']],128),transparent:true,depthWrite:false}));shadowMesh.position.z=-6;shadowMesh.visible=false;scene.add(shadowMesh);
+const glowMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:radialTex([[0,'rgba(255,214,120,.55)'],[.5,'rgba(255,190,90,.2)'],[1,'rgba(255,170,70,0)']],256),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));glowMesh.position.z=-10;scene.add(glowMesh);
+const mandalaMesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:mandalaTex(),transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));mandalaMesh.position.z=-9;scene.add(mandalaMesh);
+const orbitLine=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xffe3a0,dashSize:7,gapSize:9,transparent:true,opacity:0,depthWrite:false}));orbitLine.position.z=5;scene.add(orbitLine);
+const decor=new THREE.Group();scene.add(decor);
+const on={toran:true,mala:false,diyas:false,bells:false,glow:true};
+const D={};let decorDispose=[];
+
+function layout(){
+ const W=stage.clientWidth||300,H=stage.clientHeight||300,objPx=clamp(Math.min(W,H)*.11,44,92),pad=objPx*1.25;
+ let w=W-2*pad,h=w/aspect;if(h>H-2*pad){h=H-2*pad;w=h*aspect}
+ w=Math.max(60,w);h=Math.max(60,h);
+ L={W,H,objPx,w,h,rx:w/2+objPx*.6,ry:h/2+objPx*.6,S:objPx*.55};
+}
+const ell=a=>({x:L.rx*Math.cos(a),y:L.ry*Math.sin(a)});
+
+function roundedRect(hw,hh,r){const p=[],arc=(cx,cy,a0)=>{for(let i=0;i<=8;i++){const a=a0+i/8*Math.PI/2;p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r])}};arc(hw-r,-hh+r,-Math.PI/2);arc(hw-r,hh-r,0);arc(-hw+r,hh-r,Math.PI/2);arc(-hw+r,-hh+r,Math.PI);return p}
+function resample(poly,n){
+ const pts=poly.slice();pts.push(poly[0]);const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const total=cum[cum.length-1],out=[];let j=1;
+ for(let k=0;k<n;k++){const d=k/n*total;while(j<pts.length-1&&cum[j]<d)j++;const a=pts[j-1],b=pts[j],sl=cum[j]-cum[j-1]||1,f=(d-cum[j-1])/sl;out.push({x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,tx:(b[0]-a[0])/sl,ty:(b[1]-a[1])/sl})}
+ return{pts:out,total}}
+
+function buildDecor(){
+ decorDispose.forEach(g=>g.dispose());decorDispose=[];
+ while(decor.children.length)decor.remove(decor.children[0]);
+ const{w,h,objPx}=L,top=h/2+8;
+ /* leaf toran */
+ {const g=new THREE.Group(),leaves=[],leafLen=objPx*.5,sag=objPx*.32;
+  const sw=3;
+  for(let s=0;s<sw;s++){
+   const x0=-w/2+s*w/sw,x1=x0+w/sw,n=Math.max(5,Math.round((w/sw)/(objPx*.28))),line=[];
+   for(let i=0;i<=n;i++){const t=i/n;line.push(new THREE.Vector3(x0+(x1-x0)*t,top-sag*4*t*(1-t),8))}
+   const lg=new THREE.BufferGeometry().setFromPoints(line);decorDispose.push(lg);g.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe4b653})));
+   for(let i=0;i<n;i++){const t=(i+.5)/n,x=x0+(x1-x0)*t,y=top-sag*4*t*(1-t),m=new THREE.Mesh(leafGeo,[M.green,M.leafL,M.green2][(i+s)%3]);m.scale.set(leafLen*.32,leafLen*.5,leafLen*.5);m.rotation.z=Math.PI;m.position.set(x,y-leafLen*.42,10);m.userData={ph:Math.random()*6,x,y,len:leafLen};g.add(m);leaves.push(m)}
+  }
+  for(let k=0;k<=sw;k++){const x=-w/2+k*w/sw,b=mesh(g,sphereGeo,k%2?M.orange:M.yellow,[x,top,14],[objPx*.16,objPx*.16,objPx*.14]);const t=mesh(g,sphereGeo,M.gold,[x,top-objPx*.26,14],[objPx*.06,objPx*.06,objPx*.06])}
+  D.toran={g,leaves};decor.add(g)}
+ /* flower mala around the frame */
+ {const g=new THREE.Group(),hw=w/2+13,hh=h/2+13,r=Math.min(30,hw,hh)*.9,rs=resample(roundedRect(hw,hh,r),0),per=resample(roundedRect(hw,hh,r),4).total,n=Math.max(24,Math.round(per/(objPx*.3))),pp=resample(roundedRect(hw,hh,r),n).pts,rad=objPx*.15;
+  const inst=new THREE.InstancedMesh(sphereGeo,new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.45,clearcoat:.4,envMapIntensity:.8}),n);
+  const cols=[0xff9f1c,0xffc233,0xff6b35,0xffd23f,0xe63950].map(c=>new THREE.Color(c));for(let i=0;i<n;i++)inst.setColorAt(i,cols[i%5]);
+  inst.frustumCulled=false;g.add(inst);
+  const pend=make('flower');pend.scale.setScalar(objPx*.34);pend.position.set(0,-h/2-objPx*.32,24);g.add(pend);
+  D.mala={g,inst,pp,n,rad,pend};decor.add(g)}
+ /* diya row */
+ {const g=new THREE.Group(),list=[],cnt=5;for(let i=0;i<cnt;i++){const d=make('diya');d.scale.setScalar(objPx*.3);d.position.set((-.38+i*.19)*w,-h/2-objPx*.3,22);d.userData.ph=Math.random()*6;g.add(d);list.push(d)}D.diyas={g,list};decor.add(g)}
+ /* hanging bells */
+ {const g=new THREE.Group(),list=[];for(let k=0;k<4;k++){const x=-w/2+k*w/3,pv=new THREE.Group();pv.position.set(x,top+4,26);const s=objPx*.28,b=make('bell');b.scale.setScalar(s);b.position.y=-(objPx*.14+.64*s);pv.add(b);const lg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,-objPx*.14,0)]);decorDispose.push(lg);pv.add(new THREE.Line(lg,new THREE.LineBasicMaterial({color:0xe4b653})));pv.userData={pick:true,bell:true,swing:0,ph:k*1.3};g.add(pv);list.push(pv)}D.bells={g,list};decor.add(g)}
+ applyDecorVisibility();
+}
+function applyDecorVisibility(){['toran','mala','diyas','bells'].forEach(k=>{if(D[k])D[k].g.visible=on[k]});glowMesh.visible=on.glow;mandalaMesh.visible=on.glow}
+
+function rebuild(){
+ layout();const{w,h,W,H}=L,m=Math.max(w,h);
+ photoMesh.scale.set(w,h,1);frameMesh.scale.set(w+16,h+16,1);shadowMesh.scale.set(w+120,h+120,1);
+ glowMesh.scale.set(m*2.1,m*2.1,1);mandalaMesh.scale.set(m*1.5,m*1.5,1);
+ const pts=[];for(let i=0;i<160;i++){const a=i/160*TAU;pts.push(new THREE.Vector3(L.rx*Math.cos(a),L.ry*Math.sin(a),0))}
+ orbitLine.geometry.dispose();orbitLine.geometry=new THREE.BufferGeometry().setFromPoints(pts);orbitLine.computeLineDistances();
+ buildDecor();
+}
+function resize(){
+ const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+ renderer.setSize(W,H,false);camera.left=-W/2;camera.right=W/2;camera.top=H/2;camera.bottom=-H/2;camera.updateProjectionMatrix();rebuild();
+}
+new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);
+resize();
+
+/* ---------------- photo ---------------- */
+window.addEventListener('drishti-file',async e=>{
+ const file=e.detail;
+ if(!file.type.startsWith('image/')){toast('Please choose an image file.');return}
+ if(file.size>20*1024*1024){toast('That photo is over 20 MB. Please choose a smaller one.');return}
+ const url=URL.createObjectURL(file),img=new Image();
+ try{
+  img.src=url;await img.decode();
+  const sc=Math.min(1,2048/Math.max(img.naturalWidth,img.naturalHeight)),cw=Math.round(img.naturalWidth*sc),ch=Math.round(img.naturalHeight*sc),c=document.createElement('canvas');c.width=cw;c.height=ch;c.getContext('2d').drawImage(img,0,0,cw,ch);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  if(photoMat.map)photoMat.map.dispose();photoMat.map=tex;photoMat.needsUpdate=true;
+  aspect=cw/ch;photoReady=true;photoMesh.visible=frameMesh.visible=shadowMesh.visible=true;
+  $('empty').hidden=true;$('dock').classList.remove('nophoto');rebuild();burst(0,0,50);
+  toast('Photo ready ✦ Tap any element below');
+ }catch(err){console.error(err);toast('This photo could not be opened. Try another image.')}
+ finally{URL.revokeObjectURL(url)}
+});
+
+/* ---------------- items & ritual ---------------- */
+const items=[];let counter=0;
+const LAP=2.4,FLY=1.1,RESTSPEED=-.07;
+function startRitual(o,fromRest){
+ const u=o.userData;u.phase=fromRest?'orbit':'fly';u.t=0;u.seg=-1;
+ if(fromRest)u.a0=u.ang;
+ else{u.from={x:o.position.x,y:o.position.y}}
+}
+function add(kind){
+ if(!photoReady){toast('Add your photo first ✦');const b=$('photoBtn');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
+ if(items.length>=12)removeItem(items[0]);
+ const g=make(kind),idx=counter++;
+ Object.assign(g.userData,{kind,pick:true,idx,a0:-Math.PI/2+idx*2.39996,ang:0,phase:'fly',t:0,seg:-1,seed:Math.random()*6,swing:0,from:{x:(Math.random()-.5)*L.W*.3,y:-L.H/2-L.objPx}});
+ g.position.set(g.userData.from.x,g.userData.from.y,40+idx*.5);g.scale.setScalar(L.S*.2);
+ scene.add(g);items.push(g);sound(kind);burst(g.position.x,g.position.y,18);
+ try{navigator.vibrate&&navigator.vibrate(12)}catch{}
+ toast(names[kind]+' is flying to your photo…');
+}
+function removeItem(o){scene.remove(o);const i=items.indexOf(o);if(i>-1)items.splice(i,1)}
+$('clearBtn').addEventListener('click',()=>{[...items].forEach(removeItem);toast('Elements cleared')});
+document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>add(b.dataset.kind)));
+document.querySelectorAll('[data-decor]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.decor;on[k]=!on[k];b.setAttribute('aria-pressed',String(on[k]));applyDecorVisibility();if(on[k]){const t=b.textContent.trim().replace(/^\S+\s/,'');toast(t+' added to your photo');if(k==='bells')sound('bell');else tone(660,.5,'sine',.05);const p=D[k]?.g;if(p){const c=new THREE.Vector3();new THREE.Box3().setFromObject(p).getCenter(c);burst(c.x,c.y,26)}}}));
+
+/* pointer */
+const ptr={x:0,y:0},ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+function setPtr(e){const r=canvas.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*2-1;mouse.y=-((e.clientY-r.top)/r.height*2-1);ptr.x=mouse.x;ptr.y=mouse.y;ray.setFromCamera(mouse,camera)}
+function pickRoot(o){while(o&&!o.userData.pick)o=o.parent;return o}
+canvas.addEventListener('pointermove',setPtr);
+canvas.addEventListener('pointerleave',()=>{ptr.x=ptr.y=0});
+canvas.addEventListener('pointerdown',e=>{
+ setPtr(e);
+ const bells=D.bells&&on.bells?D.bells.list:[];
+ const hits=ray.intersectObjects([...items,...bells],true);
+ for(const h of hits){const r=pickRoot(h.object);if(!r)continue;
+  if(r.userData.bell){r.userData.swing=1;sound('bell');burst(r.position.x,r.position.y-L.objPx*.3,14);return}
+  if(r.userData.phase==='orbit'||r.userData.phase==='fly')return;
+  startRitual(r,true);r.userData.swing=1;sound(r.userData.kind);toast(names[r.userData.kind]+' begins its circles again');return}
+});
+
+/* ---------------- main loop ---------------- */
+let last=0,toastSeg=new Map(),ambAcc=0;
+function frame(now){
+ requestAnimationFrame(frame);
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;const t=now*.001;
+ let orbiting=0;
+ key.position.x+=((-300+ptr.x*400)-key.position.x)*Math.min(1,dt*3);key.position.y+=((500+ptr.y*150)-key.position.y)*Math.min(1,dt*3);
+ for(const o of items){
+  const u=o.userData;let p;
+  if(u.phase==='fly'){
+   u.t+=dt/FLY;const e=ease(clamp(u.t,0,1)),to=ell(u.a0);
+   o.position.x=u.from.x+(to.x-u.from.x)*e;o.position.y=u.from.y+(to.y-u.from.y)*e+Math.sin(e*Math.PI)*L.objPx*.8;
+   u.ang=u.a0;o.rotation.y+=dt*2;
+   if(u.t>=1){u.phase='orbit';u.t=0;u.seg=-1}
+   o.scale.setScalar(L.S*(.2+.8*ease(clamp(u.t,0,1))));
+  }
+  if(u.phase==='orbit'){
+   orbiting++;u.t+=dt;const total=LAP*6,seg=Math.min(5,Math.floor(u.t/LAP)),within=(u.t-seg*LAP)/LAP,dir=seg<3?-1:1,done=seg<3?seg:seg-3;
+   if(seg!==u.seg){u.seg=seg;if(seg<3)toast(names[u.kind]+' · clockwise '+(seg+1)+' of 3');else toast(names[u.kind]+' · anticlockwise '+(seg-2)+' of 3');if(seg>0)tone(660+seg*60,.7,'sine',.04)}
+   u.ang=u.a0+dir*(done+within)*TAU;
+   p=ell(u.ang);o.position.x=p.x;o.position.y=p.y+Math.sin(u.t*3)*3;o.position.z=40+u.idx*.5;
+   o.rotation.y+=dt*1.3;
+   if(!reduced&&Math.random()<.9)fx.emit(p.x,p.y,(Math.random()-.5)*30,(Math.random()-.5)*30,.7);
+   if(u.t>=total){u.phase='rest';u.ang=u.a0;burst(p.x,p.y,40);chime();toast('✦ Drishti complete — '+names[u.kind]+' keeps watch');try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch{}}
+   o.scale.setScalar(L.S*(1+.06*Math.sin(u.t*6)));
+  }else if(u.phase==='rest'){
+   u.ang+=RESTSPEED*dt;p=ell(u.ang);o.position.x=p.x;o.position.y=p.y+Math.sin(t*1.3+u.seed)*L.objPx*.06;
+   o.rotation.y=Math.sin(t*.8+u.seed)*.6+ptr.x*.4;
+   o.scale.setScalar(L.S*(1+u.swing*.12*Math.sin(now*.03)));
+  }
+  u.swing=u.swing>.003?u.swing*Math.pow(.2,dt):0;
+  o.rotation.x+=((-ptr.y*.3)-o.rotation.x)*Math.min(1,dt*4);
+  o.rotation.z=u.kind==='bell'?Math.sin(now*.016)*u.swing*.35:Math.sin(now*.02)*u.swing*.12;
+  flicker(o,t,u.seed);
+ }
+ // orbit guide fades in while an element is circling
+ const lm=orbitLine.material;lm.opacity+=((orbiting?.4:0)-lm.opacity)*Math.min(1,dt*3);orbitLine.visible=lm.opacity>.01;
+ // glow
+ if(on.glow){const hp=1+.04*Math.sin(t*1.6),m=Math.max(L.w||1,L.h||1);glowMesh.scale.set(m*2.1*hp,m*2.1*hp,1);if(!reduced)mandalaMesh.rotation.z-=dt*.1;
+  if(!reduced){ambAcc+=dt;while(ambAcc>.09){ambAcc-=.09;amb.emit((Math.random()-.5)*L.W,-L.H/2-10,(Math.random()-.5)*10,22+Math.random()*30,7+Math.random()*5)}}}
+ // decor animation
+ if(D.toran&&on.toran)for(const m of D.toran.leaves){const u=m.userData;m.rotation.z=Math.PI+Math.sin(t*1.3+u.ph)*.12}
+ if(D.mala&&on.mala){const{inst,pp,n,rad,pend}=D.mala;const d=D.mala.d||(D.mala.d=new THREE.Object3D());
+  for(let i=0;i<n;i++){const q=pp[i],rp=Math.sin(t*2.2+i*.35);d.position.set(q.x+q.ty*rp*1.6,q.y-q.tx*rp*1.6,20+rp*4);d.rotation.set(0,0,i);d.scale.set(rad,rad*.9,rad*.8);d.updateMatrix();inst.setMatrixAt(i,d.matrix)}
+  inst.instanceMatrix.needsUpdate=true;if(inst.instanceColor)inst.instanceColor.needsUpdate=true;pend.rotation.z=Math.sin(t*1.2)*.12;pend.rotation.y=Math.sin(t*.9)*.5}
+ if(D.diyas&&on.diyas)for(const d of D.diyas.list)flicker(d,t,d.userData.ph);
+ if(D.bells&&on.bells)for(const pv of D.bells.list){const u=pv.userData;pv.rotation.z=Math.sin(t*1.3+u.ph)*.05+u.swing*Math.sin(t*14)*.35;u.swing=u.swing>.003?u.swing*Math.pow(.25,dt):0}
+ fx.update(dt);amb.update(dt);
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+
+/* save */
+$('saveBtn').addEventListener('click',()=>{
+ if(!photoReady){toast('Add your photo first ✦');return}
+ try{renderer.render(scene,camera);canvas.toBlob(b=>{if(!b){toast('Save failed. Please try again.');return}const url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='drishti-blessing.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);toast('Picture saved')},'image/png')}catch(e){toast('Save failed. Please try again.')}
+});
+window.DrishtiDebug={items,L:()=>L,on,D};
+</script>
+</body>
+</html>
