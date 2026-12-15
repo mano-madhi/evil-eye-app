@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>Drishti Studio — Face-Aware 3D Experience</title>
+<title>Drishti Studio — Immersive Ritual Experience</title>
 <style>
 :root{--bg:#101827;--panel:#1b2a40;--line:#405573;--gold:#f4d28a;--muted:#b9c5d7;--cream:#fff4d8}
 *{box-sizing:border-box}body{margin:0;color:#f8fafc;background:radial-gradient(ellipse at 50% -15%,#42536f,#101827 58%);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -75,7 +75,8 @@ main{max-width:1240px;margin:auto;padding:10px 22px 42px;display:grid;grid-templ
   <h3>3 · Face & orbit</h3>
   <button class="btn gold" id="autoFaceBtn" style="width:100%;margin-bottom:8px">◎ Detect face automatically</button>
   <button class="btn" id="setFaceBtn" style="width:100%">Set face centre manually</button>
-  <div class="control"><label for="orbitToggle">Orbit around face centre</label><input id="orbitToggle" type="checkbox"></div>
+  <div class="control"><label for="orbitToggle">Continuous face orbit</label><input id="orbitToggle" type="checkbox"></div>
+  <p class="note">Each newly added or selected object performs 3 clockwise circles followed by 3 anti-clockwise circles, then settles into place.</p>
   <div class="control"><label for="orbitSpeed">Orbit speed</label><input id="orbitSpeed" type="range" min="1" max="100" value="28"></div>
   <p class="note">Automatic detection runs on the uploaded photo in your browser. If it cannot detect a face, use manual positioning. No photo is uploaded to a server.</p>
  </section>
@@ -83,8 +84,8 @@ main{max-width:1240px;margin:auto;padding:10px 22px 42px;display:grid;grid-templ
   <h3>4 · Sound & mantra</h3>
   <div class="control"><label for="soundToggle">Object sound effects</label><input id="soundToggle" type="checkbox" checked></div>
   <div class="control"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="45"></div>
-  <div class="audioRow"><button class="btn" id="ambienceBtn">▶ Ambient drone</button><button class="btn" id="stopBtn">■ Stop</button></div>
-  <p class="note">The ambient drone is generated in your browser. For a recorded mantra, choose your own MP3/WAV file below.</p>
+  <div class="audioRow"><button class="btn" id="ambienceBtn">▶ Soft ambient</button><button class="btn" id="stopBtn">■ Stop</button></div>
+  <p class="note">A gentle, original mantra-inspired ambient soundscape starts automatically after your first tap (browser audio rules prevent sound before interaction). It is instrumental, not a recorded religious chant.</p>
   <label class="note" for="mantraInput">Your mantra audio</label><input class="upload" type="file" id="mantraInput" accept="audio/*">
   <audio id="mantraAudio" controls loop style="width:100%;margin-top:8px;height:34px"></audio>
  </section>
@@ -133,7 +134,7 @@ $('mantraInput').addEventListener('change',e=>{const f=e.target.files&&e.target.
 (async()=>{
 const $=id=>document.getElementById(id),state=window.DrishtiState,canvas=$('threeCanvas'),stage=$('stage');
 const status=s=>$('status').textContent=s;
-let THREE,renderer,scene,camera,raycaster,mouse,selected=null,dragging=null,hovered=null,faceCenter={x:0,y:0},audioCtx=null,master=null,drone=null,drone2=null,droneGain=null,customOrbitTime=0;
+let THREE,renderer,scene,camera,raycaster,mouse,selected=null,dragging=null,hovered=null,faceCenter={x:0,y:0},audioCtx=null,master=null,drone=null,drone2=null,drone3=null,droneGain=null,ambientNodes=[],ambientLfo=null,ambientLfoGain=null;
 const items=[];
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');}
 catch(err){status('Photo upload is ready, but the 3D library could not load. Check your internet connection and reload.');console.error(err);return;}
@@ -148,27 +149,25 @@ raycaster=new THREE.Raycaster();mouse=new THREE.Vector2();resize();new ResizeObs
 }catch(err){status('3D scene could not initialise. Photo upload remains available.');console.error(err);return}
 const mat=(color,metalness=.2,roughness=.28,extra={})=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,clearcoat:.7,clearcoatRoughness:.2,...extra});
 const M={gold:mat(0xd9a83d,.85,.2),gold2:mat(0xffdf8b,.72,.18),green:mat(0x398747,.25,.3),red:mat(0xc91f28,.25,.22),yellow:mat(0xffc928,.3,.24),blue:mat(0x078ac2,.35,.16),white:mat(0xf9f1d9,.15,.2),navy:mat(0x152b51,.5,.2),pink:mat(0xee92b2,.2,.22),flame:new THREE.MeshBasicMaterial({color:0xffa12d})};
+// Procedural micro-pore rind gives the lemon a more tactile, dimpled surface.
+const rindCanvas=document.createElement('canvas');rindCanvas.width=512;rindCanvas.height=256;
+const rindCtx=rindCanvas.getContext('2d');rindCtx.fillStyle='#f7c51e';rindCtx.fillRect(0,0,512,256);
+for(let i=0;i<5200;i++){const x=Math.random()*512,y=Math.random()*256,r=.35+Math.random()*1.25;rindCtx.fillStyle=Math.random()>.48?'rgba(255,239,112,.34)':'rgba(151,91,0,.16)';rindCtx.beginPath();rindCtx.arc(x,y,r,0,Math.PI*2);rindCtx.fill()}
+const rindTex=new THREE.CanvasTexture(rindCanvas);rindTex.colorSpace=THREE.SRGBColorSpace;
+const lemonMat=new THREE.MeshPhysicalMaterial({color:0xffd02b,map:rindTex,roughness:.38,metalness:.02,clearcoat:.35,clearcoatRoughness:.3});
+
 function mesh(g,geo,material,pos=[0,0,0],scale=[1,1,1]){const m=new THREE.Mesh(geo,material);m.position.set(...pos);m.scale.set(...scale);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
 function make(kind){
  const g=new THREE.Group();
- if(kind==='lemon'){const b=mesh(g,new THREE.SphereGeometry(.67,48,32),M.yellow,[0,0,0],[1.22,.82,.78]);b.rotation.z=-.22;mesh(g,new THREE.ConeGeometry(.12,.28,20),M.gold,[.77,-.02,0],[.7,1,.7]).rotation.z=-Math.PI/2;mesh(g,new THREE.SphereGeometry(.2,24,16),M.green,[-.35,.59,.08],[1.2,.25,.3]).rotation.z=.4}
- if(kind==='chilli'){const p=[new THREE.Vector2(.025,-.95),new THREE.Vector2(.13,-.7),new THREE.Vector2(.27,-.32),new THREE.Vector2(.3,.08),new THREE.Vector2(.21,.43),new THREE.Vector2(.1,.75),new THREE.Vector2(.015,.9)];mesh(g,new THREE.LatheGeometry(p,48),M.red).rotation.z=-.3;mesh(g,new THREE.CylinderGeometry(.055,.08,.3,16),M.green,[0,.92,0]).rotation.z=.25}
- if(kind==='bell'){const p=[new THREE.Vector2(.04,-.7),new THREE.Vector2(.22,-.68),new THREE.Vector2(.4,-.4),new THREE.Vector2(.45,.08),new THREE.Vector2(.29,.48),new THREE.Vector2(.14,.58)];mesh(g,new THREE.LatheGeometry(p,56),M.gold);mesh(g,new THREE.TorusGeometry(.43,.065,16,48),M.gold2,[0,-.65,0]);mesh(g,new THREE.SphereGeometry(.105,24,18),M.gold2,[0,-.91,.06]);const loop=mesh(g,new THREE.TorusGeometry(.15,.04,12,32),M.gold2,[0,.64,0]);loop.rotation.x=Math.PI/2}
+ if(kind==='lemon'){const b=mesh(g,new THREE.SphereGeometry(.67,64,48),lemonMat,[0,0,0],[1.22,.82,.78]);b.rotation.z=-.22;mesh(g,new THREE.ConeGeometry(.12,.28,20),M.gold,[.77,-.02,0],[.7,1,.7]).rotation.z=-Math.PI/2;mesh(g,new THREE.SphereGeometry(.2,24,16),M.green,[-.35,.59,.08],[1.2,.25,.3]).rotation.z=.4}
+ if(kind==='chilli'){const chilliCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.22,-.92,0),new THREE.Vector3(.02,-.62,.02),new THREE.Vector3(.29,-.2,.04),new THREE.Vector3(.24,.25,.03),new THREE.Vector3(.08,.68,0),new THREE.Vector3(-.02,.9,0)]);mesh(g,new THREE.TubeGeometry(chilliCurve,64,.19,24,false),new THREE.MeshPhysicalMaterial({color:0xc91622,roughness:.23,clearcoat:.85,clearcoatRoughness:.12}));mesh(g,new THREE.CylinderGeometry(.055,.08,.3,20),M.green,[-.02,.96,0]).rotation.z=.25}
+ if(kind==='bell'){const p=[new THREE.Vector2(.04,-.7),new THREE.Vector2(.22,-.68),new THREE.Vector2(.4,-.4),new THREE.Vector2(.45,.08),new THREE.Vector2(.29,.48),new THREE.Vector2(.14,.58)];mesh(g,new THREE.LatheGeometry(p,56),M.gold);mesh(g,new THREE.TorusGeometry(.43,.065,16,48),M.gold2,[0,-.65,0]);mesh(g,new THREE.TorusGeometry(.33,.018,10,48),M.gold2,[0,-.25,.015]);mesh(g,new THREE.TorusGeometry(.39,.014,10,48),M.gold2,[0,-.48,.015]);mesh(g,new THREE.SphereGeometry(.105,24,18),M.gold2,[0,-.91,.06]);mesh(g,new THREE.CylinderGeometry(.025,.045,.28,16),M.gold2,[0,-.78,.02]);const loop=mesh(g,new THREE.TorusGeometry(.15,.04,12,32),M.gold2,[0,.64,0]);loop.rotation.x=Math.PI/2}
  if(kind==='eye'){mesh(g,new THREE.SphereGeometry(.7,48,32),M.white,[0,0,0],[1.14,.78,.38]);mesh(g,new THREE.SphereGeometry(.48,40,28),M.blue,[0,0,.28],[1,.88,.35]);mesh(g,new THREE.SphereGeometry(.29,36,24),M.navy,[0,0,.47]);mesh(g,new THREE.SphereGeometry(.12,24,18),new THREE.MeshBasicMaterial({color:0x050b18}),[0,0,.61]);mesh(g,new THREE.SphereGeometry(.08,16,12),new THREE.MeshBasicMaterial({color:0xffffff}),[-.11,.14,.7])}
- if(kind==='leaf'){const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.8,-.25,-.55,.7,0,.92);s.bezierCurveTo(.55,.7,.8,-.25,0,-.85);mesh(g,new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.04,bevelThickness:.04}),M.green);mesh(g,new THREE.CylinderGeometry(.012,.018,.95,8),M.gold2,[0,0,.13]).rotation.z=-.1}
+ if(kind==='leaf'){const s=new THREE.Shape();s.moveTo(0,-.85);s.bezierCurveTo(-.8,-.25,-.55,.7,0,.92);s.bezierCurveTo(.55,.7,.8,-.25,0,-.85);mesh(g,new THREE.ExtrudeGeometry(s,{depth:.1,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.04,bevelThickness:.04}),M.green);mesh(g,new THREE.CylinderGeometry(.012,.018,.95,8),M.gold2,[0,0,.13]).rotation.z=-.1;for(let i=0;i<5;i++){const y=-.48+i*.22;const vein=mesh(g,new THREE.CylinderGeometry(.006,.009,.34,6),M.gold2,[0,y,.16]);vein.rotation.z=i%2?-.55:.55}}
  if(kind==='flower'||kind==='lotus'){const pm=kind==='lotus'?M.pink:M.yellow;for(let i=0;i<9;i++){const p=mesh(g,new THREE.SphereGeometry(.31,28,20),pm,[0,.4,.02],[.45,1,.24]);p.rotation.z=i*Math.PI*2/9}mesh(g,new THREE.SphereGeometry(.22,28,20),M.gold2,[0,0,.2])}
  if(kind==='diya'){mesh(g,new THREE.SphereGeometry(.64,40,24),M.gold,[0,-.18,0],[1.25,.48,.75]);mesh(g,new THREE.SphereGeometry(.2,28,22),M.flame,[0,.42,.1],[.55,1.7,.5]);const l=new THREE.PointLight(0xff9c39,2,4);l.position.set(0,.55,1);g.add(l)}
  if(kind==='aura'){mesh(g,new THREE.SphereGeometry(.42,40,32),new THREE.MeshPhysicalMaterial({color:0xffd36a,transparent:true,opacity:.6,roughness:.08,emissive:0x9b6210,emissiveIntensity:.5}),[0,0,0]);const ring=mesh(g,new THREE.TorusGeometry(.78,.035,14,64),M.gold2);ring.rotation.x=.8;const l=new THREE.PointLight(0xffcf70,1.8,4);g.add(l)}
  return g;
 }
 const names={lemon:'Lemon',chilli:'Chilli',bell:'Temple bell',eye:'Evil eye',leaf:'Neem leaf',flower:'Flower',lotus:'Lotus',diya:'Diya',aura:'Light orb'};
-function resize(){if(!renderer)return;const r=stage.getBoundingClientRect(),aspect=r.width/r.height;renderer.setSize(r.width,r.height,false);camera.left=-5*aspect;camera.right=5*aspect;camera.top=5;camera.bottom=-5;camera.updateProjectionMatrix()}
-function ensureAudio(){if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=+$('volume').value/100;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume()}
-function tone(freq,dur=.5,wave='sine',vol=.09,delay=0){if(!$('soundToggle').checked)return;ensureAudio();const o=audioCtx.createOscillator(),v=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type=wave;o.frequency.value=freq;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.025);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(master);o.start(t);o.stop(t+dur+.04)}
-function sound(kind){if(kind==='bell'){
- // Bell-like inharmonic partials, synthesized locally (no external audio file).
- tone(523.25,2.8,'sine',.16);tone(1046.5,2.3,'sine',.095,.012);
- tone(1568,1.9,'sine',.065,.025);tone(2093,1.55,'sine',.04,.04);
- tone(2637,1.1,'sine',.022,.055);tone(784,2.4,'triangle',.025,.018)
- }else if(kind==='leaf'){tone(420,.55,'sine',.035);tone(560,.5,'sine',.025,.13)}else if(kind==='eye'){tone(880,.6,'sine',.075);tone(1174,.7,'sine',.04,.08)}else{tone(520,.3,'triangle',.06);tone(780,.38,'sine',.04,.08)}}
-function select(g){selected=g;state.selected=g;items.forEach(o=>o.traverse(c=>{if(c.isMesh&&c.material.emissive)c.material.emissive.setHex(o===g?0x211605
+function resize(){if(!renderer)return;const r=stage.getBoundingClientRect
